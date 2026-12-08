@@ -3,7 +3,7 @@
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden; `editor@airr.science`)  
 **Identifier:** `ARR-2026-2TBRDN2DE598KSXD` (`v2`)  
 **Canonical URL:** https://airr.science/papers/ARR-2026-2TBRDN2DE598KSXD/  
-**Public Code Repository:** https://github.com/lluiseriksson/gns-reflection-quotient-v2 (`v1.0.1`)
+**Public Code Repository:** https://github.com/lluiseriksson/gns-reflection-quotient-v2 (`v1.0.2`)
 
 ## Summary
 

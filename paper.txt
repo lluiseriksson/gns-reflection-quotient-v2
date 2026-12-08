@@ -1468,7 +1468,7 @@ Formal Verification Architecture and Reproducibility
 All formal proofs, exact rational computations, tests, and figure generation scripts are archived
 in a dedicated, standalone public MIT repository:
 https://github.com/lluiseriksson/gns-reflection-quotient-v2
-v1.0.1).
+v1.0.2).
 
 (release tag
 
@@ -1479,13 +1479,13 @@ strictly to this standalone repository:
 of native_decide.
 • Exhaustive axiom audit: lake env lean -DwarningAsError=true lean/AuditAxioms
 .lean checks all 44 headline theorems; 42 depend solely on [propext, Classical.choice,
-Quot.sound] and 2 (timeShift_depthEmbed_comm uses no axioms, and axial_gauge_
-plaquette_eq_spin_bond) depends solely on [propext].
+Quot.sound] 1 (timeShift_depthEmbed_comm) depends solely on [Quot.sound], and 1
+(axial_gauge_plaquette_eq_spin_bond) depends solely on [propext].
 • Zero-float exact Python/SymPy suite: python src/ast_zero_float_audit.py verifies 0 floating-point or complex literals, imports, or conversions across src/ and tests/;
 python src/exact_verify.py runs all 6 exact rational/symbolic suites and outputs
 data/exact_tables.json; pytest -W error -v passes 7/7 tests.
 • Continuous integration: GitHub Actions CI (.github/workflows/ci.yml) independently executes the full Lean 4.36.0 build, axiom gate, AST zero-float audit, and pytest
--W error suite on both main and tag v1.0.1.
+-W error suite on both main and tag v1.0.2.
 
 A
 

@@ -464,7 +464,7 @@ While the Helmert diagonalization~\eqref{eq:helmert} holds with exact rational w
 \label{thm:transfer}
 Let $q\ge 1$, $a\ge b\ge 0$, and $S_q(a,b)>0$, and write $\mathrm{avg}(v) := \frac{1}{q}\sum_{c=0}^{q-1} v_c$.
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \emph{Boundary eigenaction and contraction (Lean: \texttt{potts\_\allowbreak{}transfer\_\allowbreak{}eigenaction\_\allowbreak{}and\_\allowbreak{}contraction}):} The normalized transfer matrix $T = S_q(a,b)^{-1}K_{a,b}^{(q)}$ satisfies
+  \item \emph{Boundary eigenaction and contraction} (Lean: \texttt{potts\_\allowbreak{}transfer\_\allowbreak{}eigenaction\_\allowbreak{}and\_\allowbreak{}contraction}): The normalized transfer matrix $T = S_q(a,b)^{-1}K_{a,b}^{(q)}$ satisfies
   \[
     \mathrm{avg}(Tv) = \mathrm{avg}(v), \qquad (Tv)^\perp = r_q(a,b)\, v^\perp, \qquad \inner{Tv}{Tv}_{K_{a,b}^{(q)}} \le \inner{v}{v}_{K_{a,b}^{(q)}}
   \]
@@ -577,14 +577,14 @@ independently verified in Suite~6 of \texttt{src/exact\_\allowbreak{}verify.py}.
 
 All formal proofs, exact rational computations, tests, and figure generation scripts are archived in a dedicated, standalone public MIT repository:
 \begin{center}
-  \url{https://github.com/lluiseriksson/gns-reflection-quotient-v2} \quad (release tag \texttt{v1.0.1}).
+  \url{https://github.com/lluiseriksson/gns-reflection-quotient-v2} \quad (release tag \texttt{v1.0.2}).
 \end{center}
 Unlike Version~1—which reported monorepo-wide build counts—every metric below pertains strictly to this standalone repository:
 \begin{itemize}[leftmargin=*,nosep]
   \item \textbf{Lean~4.36.0 zero-Mathlib kernel build:} \texttt{lake build} compiles 3 library targets (\texttt{GNSQuotientCore}, \texttt{GNSQuotientModels}, \texttt{AuditAxioms}) in 10 build jobs with \path{-DwarningAsError=true}, \texttt{0} warnings, \texttt{0} errors, \texttt{0} occurrences of \texttt{sorry}, and \texttt{0} uses of \texttt{native\_\allowbreak{}decide}.
-  \item \textbf{Exhaustive axiom audit:} \texttt{lake env lean} \path{-DwarningAsError=true} \path{lean/AuditAxioms.lean} checks all \textbf{44} headline theorems; 42 depend solely on \texttt{[propext}, \texttt{Classical.choice}, \texttt{Quot.sound]} and 2 (\texttt{timeShift\_\allowbreak{}depthEmbed\_\allowbreak{}comm} uses no axioms, and \texttt{axial\_\allowbreak{}gauge\_\allowbreak{}plaquette\_\allowbreak{}eq\_\allowbreak{}spin\_\allowbreak{}bond}) depends solely on \texttt{[propext]}.
+  \item \textbf{Exhaustive axiom audit:} \texttt{lake env lean} \path{-DwarningAsError=true} \path{lean/AuditAxioms.lean} checks all \textbf{44} headline theorems; 42 depend solely on \texttt{[propext}, \texttt{Classical.choice}, \texttt{Quot.sound]} 1 (\texttt{timeShift\_\allowbreak{}depthEmbed\_\allowbreak{}comm}) depends solely on \texttt{[Quot.sound]}, and 1 (\texttt{axial\_\allowbreak{}gauge\_\allowbreak{}plaquette\_\allowbreak{}eq\_\allowbreak{}spin\_\allowbreak{}bond}) depends solely on \texttt{[propext]}.
   \item \textbf{Zero-float exact Python/SymPy suite:} \texttt{python} \texttt{src/ast\_\allowbreak{}zero\_\allowbreak{}float\_\allowbreak{}audit.py} verifies 0 floating-point or complex literals, imports, or conversions across \texttt{src/} and \texttt{tests/}; \texttt{python} \texttt{src/exact\_\allowbreak{}verify.py} runs all 6 exact rational/symbolic suites and outputs \texttt{data/exact\_\allowbreak{}tables.json}; \texttt{pytest -W error -v} passes \textbf{7/7} tests.
-  \item \textbf{Continuous integration:} GitHub Actions CI (\texttt{.github/workflows/ci.yml}) independently executes the full Lean~4.36.0 build, axiom gate, AST zero-float audit, and \texttt{pytest -W error} suite on both \texttt{main} and tag \texttt{v1.0.1}.
+  \item \textbf{Continuous integration:} GitHub Actions CI (\texttt{.github/workflows/ci.yml}) independently executes the full Lean~4.36.0 build, axiom gate, AST zero-float audit, and \texttt{pytest -W error} suite on both \texttt{main} and tag \texttt{v1.0.2}.
 \end{itemize}
 
 \appendix
