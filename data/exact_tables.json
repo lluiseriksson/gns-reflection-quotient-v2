@@ -1,0 +1,353 @@
+{
+  "suite_1": {
+    "suite": "factorization_and_partition",
+    "passed": true,
+    "cases": [
+      {
+        "q": 2,
+        "m": 1,
+        "a": "5",
+        "b": "3",
+        "S": "8",
+        "Z_2m": "16",
+        "dim_Am": 2,
+        "dim_H_ferro": 2,
+        "dim_N_ferro": 0,
+        "dim_N_crit": 1
+      },
+      {
+        "q": 2,
+        "m": 2,
+        "a": "5",
+        "b": "3",
+        "S": "8",
+        "Z_2m": "1024",
+        "dim_Am": 4,
+        "dim_H_ferro": 2,
+        "dim_N_ferro": 2,
+        "dim_N_crit": 3
+      },
+      {
+        "q": 2,
+        "m": 3,
+        "a": "5",
+        "b": "3",
+        "S": "8",
+        "Z_2m": "65536",
+        "dim_Am": 8,
+        "dim_H_ferro": 2,
+        "dim_N_ferro": 6,
+        "dim_N_crit": 7
+      },
+      {
+        "q": 3,
+        "m": 1,
+        "a": "11",
+        "b": "7",
+        "S": "25",
+        "Z_2m": "75",
+        "dim_Am": 3,
+        "dim_H_ferro": 3,
+        "dim_N_ferro": 0,
+        "dim_N_crit": 2
+      },
+      {
+        "q": 3,
+        "m": 2,
+        "a": "11",
+        "b": "7",
+        "S": "25",
+        "Z_2m": "46875",
+        "dim_Am": 9,
+        "dim_H_ferro": 3,
+        "dim_N_ferro": 6,
+        "dim_N_crit": 8
+      },
+      {
+        "q": 3,
+        "m": 3,
+        "a": "7",
+        "b": "2",
+        "S": "11",
+        "Z_2m": "483153",
+        "dim_Am": 27,
+        "dim_H_ferro": 3,
+        "dim_N_ferro": 24,
+        "dim_N_crit": 26
+      },
+      {
+        "q": 4,
+        "m": 2,
+        "a": "9",
+        "b": "2",
+        "S": "15",
+        "Z_2m": "13500",
+        "dim_Am": 16,
+        "dim_H_ferro": 4,
+        "dim_N_ferro": 12,
+        "dim_N_crit": 15
+      }
+    ]
+  },
+  "suite_2": {
+    "suite": "three_regimes_and_witnesses",
+    "passed": true,
+    "rows": [
+      {
+        "q": 2,
+        "m": 1,
+        "dim_Am": 2,
+        "rank_ferro": 2,
+        "nullity_ferro": 0,
+        "rank_crit": 1,
+        "nullity_crit": 1,
+        "crit_jump": 1,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-3/7",
+        "Z_ferro": "14"
+      },
+      {
+        "q": 2,
+        "m": 2,
+        "dim_Am": 4,
+        "rank_ferro": 2,
+        "nullity_ferro": 2,
+        "rank_crit": 1,
+        "nullity_crit": 3,
+        "crit_jump": 1,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-3/343",
+        "Z_ferro": "686"
+      },
+      {
+        "q": 2,
+        "m": 3,
+        "dim_Am": 8,
+        "rank_ferro": 2,
+        "nullity_ferro": 6,
+        "rank_crit": 1,
+        "nullity_crit": 7,
+        "crit_jump": 1,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-3/16807",
+        "Z_ferro": "33614"
+      },
+      {
+        "q": 3,
+        "m": 1,
+        "dim_Am": 3,
+        "rank_ferro": 3,
+        "nullity_ferro": 0,
+        "rank_crit": 1,
+        "nullity_crit": 2,
+        "crit_jump": 2,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-1/6",
+        "Z_ferro": "27"
+      },
+      {
+        "q": 3,
+        "m": 2,
+        "dim_Am": 9,
+        "rank_ferro": 3,
+        "nullity_ferro": 6,
+        "rank_crit": 1,
+        "nullity_crit": 8,
+        "crit_jump": 2,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-1/864",
+        "Z_ferro": "2187"
+      },
+      {
+        "q": 3,
+        "m": 3,
+        "dim_Am": 27,
+        "rank_ferro": 3,
+        "nullity_ferro": 24,
+        "rank_crit": 1,
+        "nullity_crit": 26,
+        "crit_jump": 2,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-1/124416",
+        "Z_ferro": "177147"
+      },
+      {
+        "q": 4,
+        "m": 1,
+        "dim_Am": 4,
+        "rank_ferro": 4,
+        "nullity_ferro": 0,
+        "rank_crit": 1,
+        "nullity_crit": 3,
+        "crit_jump": 3,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-3/34",
+        "Z_ferro": "44"
+      },
+      {
+        "q": 4,
+        "m": 2,
+        "dim_Am": 16,
+        "rank_ferro": 4,
+        "nullity_ferro": 12,
+        "rank_crit": 1,
+        "nullity_crit": 15,
+        "crit_jump": 3,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-3/9826",
+        "Z_ferro": "5324"
+      },
+      {
+        "q": 4,
+        "m": 3,
+        "dim_Am": 64,
+        "rank_ferro": 4,
+        "nullity_ferro": 60,
+        "rank_crit": 1,
+        "nullity_crit": 63,
+        "crit_jump": 3,
+        "af_unnorm_witness": "-6",
+        "af_norm_witness": "-3/2839714",
+        "Z_ferro": "644204"
+      }
+    ]
+  },
+  "suite_3": {
+    "suite": "null_basis_and_splitting",
+    "passed": true,
+    "summaries": [
+      {
+        "q": 2,
+        "m": 2,
+        "basis_size": 2,
+        "basis_rank": 2,
+        "exact_reconstruction": true
+      },
+      {
+        "q": 2,
+        "m": 3,
+        "basis_size": 6,
+        "basis_rank": 6,
+        "exact_reconstruction": true
+      },
+      {
+        "q": 3,
+        "m": 2,
+        "basis_size": 6,
+        "basis_rank": 6,
+        "exact_reconstruction": true
+      }
+    ]
+  },
+  "suite_4": {
+    "suite": "shift_depth_helmert_unitary",
+    "passed": true,
+    "cases": [
+      {
+        "q": 2,
+        "m": 2,
+        "a": "5",
+        "b": "3",
+        "r_q": "1/4",
+        "rho": "1/2",
+        "Z_2m": "1024",
+        "depth_invariant": true,
+        "shift_symmetric": true,
+        "helmert_exact": true
+      },
+      {
+        "q": 2,
+        "m": 3,
+        "a": "13",
+        "b": "5",
+        "r_q": "4/9",
+        "rho": "2/3",
+        "Z_2m": "3779136",
+        "depth_invariant": true,
+        "shift_symmetric": true,
+        "helmert_exact": true
+      },
+      {
+        "q": 3,
+        "m": 2,
+        "a": "11",
+        "b": "7",
+        "r_q": "4/25",
+        "rho": "2/5",
+        "Z_2m": "46875",
+        "depth_invariant": true,
+        "shift_symmetric": true,
+        "helmert_exact": true
+      }
+    ]
+  },
+  "suite_5": {
+    "suite": "perron_consistency_dichotomy",
+    "passed": true,
+    "q2_field": {
+      "K": [
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "det": 6,
+      "trace": 7,
+      "eigenvalues": [
+        6,
+        1
+      ],
+      "psi": [
+        2,
+        1
+      ],
+      "open_defect_m3": 30,
+      "open_norm_m3": 4500,
+      "Z_psi_1_2_3": [
+        "30",
+        "1080",
+        "38880"
+      ]
+    },
+    "q3_field": {
+      "K": [
+        [
+          10,
+          6,
+          3
+        ],
+        [
+          6,
+          5,
+          2
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "det": 15,
+      "eigenvalues": [
+        15,
+        1,
+        1
+      ],
+      "psi": [
+        3,
+        2,
+        1
+      ],
+      "open_defect_m3": 360
+    }
+  },
+  "suite_6": {
+    "suite": "axial_gauge_and_periodic_contrast",
+    "passed": true,
+    "periodic_ring_value_on_open_null_witness": "16"
+  }
+}

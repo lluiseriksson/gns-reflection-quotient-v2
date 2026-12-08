@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "The Quotient That Is Not the Identity: Arbitrary-Depth Degenerate Reflection Pairings, Transfer-Operator Null-Space Invariance, and Exact Isometric GNS Reconstruction for Finite-State Lattice Chains"
+version: "2.0.0"
+date-released: "2026-12-08"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+identifiers:
+  - type: url
+    value: "https://airr.science/papers/ARR-2026-2TBRDN2DE598KSXD/"
+repository-code: "https://github.com/lluiseriksson/gns-reflection-quotient-v2"
+license: "MIT"

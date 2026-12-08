@@ -1,0 +1,1893 @@
+AIRR.SCIENCE · ARR-2026-2TBRDN2DE598KSXD v2 [Mathematical Physics] 8 Dec 2026
+
+The Quotient That Is Not the Identity:
+Arbitrary-Depth Degenerate Reflection Pairings, Transfer-Operator Null-Space
+Invariance,
+and Exact Isometric GNS Reconstruction for Finite-State Lattice Chains
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+
+December 8, 2026
+
+Abstract
+The Osterwalder–Schrader / Osterwalder–Seiler reconstruction passes from a reflectionpositive Euclidean Gibbs measure to a physical Hilbert space by quotienting the half-space
+observable algebra by the null space of the reflected sesquilinear pairing, lifting the temporal
+shift to a self-adjoint contraction on the quotient, and identifying the resulting inner-product
+space. In a single-slice companion formalization (ARR-2026-7PRDH0DHH280HRKH),
+the reflected pairing is already strictly positive definite, so the Gelfand–Naimark–Segal
+(GNS) quotient is the identity map. Version 1 of the present work supplied a minimal
+four-spin (q = 2, m = 2) witness, but omitted general temporal depth m, general finite
+state alphabets Σ = Fin q, the radical–isotropic equivalence, temporal-shift null-space
+invariance, an inner product and isometry directly on the quotient type, normalized Gibbs
+measures, and self-contained Lean 4 proofs.
+This Version 2 completely rebuilds the mathematical and machine-checked development
+for arbitrary finite state alphabets |Σ| = q ≥ 2, arbitrary temporal depth m ≥ 1, and general
+real symmetric bond kernels K, proving six self-contained results: (i) Abstract Hermitian
+GNS theory over Q[i] and C: square-root-free Cauchy–Schwarz, exact equivalence of the
+isotropic cone I and sesquilinear radical R, abstract null-space invariance τ (R) ⊆ R for
+any symmetric shift, and a direct Lean Quot inner-product type with certified strict positive
+definiteness and self-adjoint operator lifting; (ii) Normalized arbitrary-depth factorization
+(q)
+and sharp three-regime phase classification: for q-state Potts kernels Ka,b with exact openboundary partition function Z2m = q(a + (q − 1)b)2m−1 , an orthogonal mean/fluctuation
+identity yields reflection positivity for a ≥ b, Sq = a + (q − 1)b ≥ 0, exact null space
+Nm = ker Φm (dim Nm = q m − q) in the ferromagnetic regime a > b > 0, critical rank1 collapse (dim Nm = q m − 1) at a = b > 0, and explicit negative-norm breakdown
+⟨A− , A− ⟩unnorm
+= 2(a − b) < 0 for 0 < a < b; (iii) Constructive splitting and complete
+m
+null basis: an explicit boundary-only right inverse Rm gives the idempotent conditionalexpectation projection Pm = Rm ◦ Φm (Am = im Rm ⊕ ker Φm ), and q(q m−1 − 1) two-point
+cancellation witnesses Nc,y form an unconditionally orthogonal, linearly independent
+spanning basis of ker Φm ; (iv) Inductive-limit half-space algebra, temporal shift, and exact
+b m,
+isometric reconstruction: depth inclusions ιm,m+1 preserve normalized pairings and Φ
+yielding an infinite-dimensional half-space algebra A+ = limm Am with infinite-dimensional
+−→
+null space N+ , while the temporal shift τ satisfies Φm+1 (τ A) = KΦm (A), preserves ker Φ,
+is symmetric, descends to a self-adjoint contraction Tb with exact fluctuation contraction
+b m is an exact orthogonal isometry
+ratio rq = (a − b)/Sq , and the quotient map induced by Φ
+(and unweighted Euclidean unitary isometry whenever rq = ρ2 , e.g. q = 2, a = 5, b = 3
+and q = 3, a = 11, b = 7); (v) Perron-consistency dichotomy under external fields (h ̸= 0):
+naive open-boundary depth inclusion breaks ker Φ whenever 1 is not a right eigenvector of
+K, proved by the exact positive-definite witness Kfield = 52 22 (det = 6, (Φ3 (ιA))(0) =
+(ψ)
+30 ̸= 0) and universally restored for all K by Perron-weighted boundary measures µ2m
+
+1
+
+(ψ = (2, 1), λPF = 6); and (vi) Exact 1 + 1D axial-gauge bijection and periodic-ring contrast.
+All 43 headline theorems are machine-checked in standalone zero-Mathlib Lean 4.36.0
+(-DwarningAsError=true, 0 sorry, 0 native_decide, standard axioms only) and crosschecked by an AST-audited zero-floating-point Python/SymPy suite (6 suites, 7/7 pytest
+-W error). All claims remain strictly within finite-state 1D lattice chains; no claims are
+made regarding spatial-volume uniformity, non-trivial infinite-dimensional Hilbert-space
+completion, SU (N ) gauge theories, continuum limits, or the Yang–Mills mass gap.
+
+1
+
+Introduction and Scope Boundary
+
+1.1
+
+Why the GNS quotient is central to Osterwalder–Schrader reconstruction
+
+In constructive quantum field theory and lattice statistical mechanics, the Osterwalder–Schrader
+(OS) and Osterwalder–Seiler reconstruction [9, 10, 11, 7, 6, 2] extracts a physical Hilbert space
+H and a positive self-adjoint transfer contraction Tb from a reflection-positive Euclidean
+probability measure µ. Starting from Ra half-space observable algebra A+ equipped with the
+reflected sesquilinear pairing ⟨A, B⟩ = ΘA B dµ, the construction consists of three non-trivial
+structural steps:
+1. proving that the isotropic cone I = {A ∈ A+ : ⟨A, A⟩ = 0} coincides with the sesquilinear
+radical R = {A ∈ A+ : ∀B, ⟨A, B⟩ = 0} and forming the non-degenerate quotient A+ /R
+endowed with the lifted inner product;
+2. proving that the temporal forward-shift semigroup τ : A+ → A+ maps R into R, so that τ
+descends to a well-defined self-adjoint contraction Tb on A+ /R; and
+3. identifying (A+ /R, ⟨·, ·⟩GNS ) isometrically with an explicit physical Hilbert space H (and
+completing when H is infinite-dimensional).
+In minimal single-slice testbeds—such as the m = 1 Z2 chain formalized in the companion
+development [4] (ARR-2026-7PRDH0DHH280HRKH)—the half-space observable space A1
+has the same dimension as the physical state space. For strictly positive-definite bond kernels,
+the reflected pairing is already definite, so R = {0} and the GNS quotient reduces vacuously
+to the identity map. Version 1 of the present manuscript addressed that single omission by
+moving from m = 1 to m = 2 on Z2 (dim A2 = 4 → dim H = 2), exhibiting one null observable
+and a linear isomorphism C4 / ker Φ ∼
+= C2 .
+
+1.2
+
+What Version 2 resolves and how it differs from companion papers
+
+Hostile audit of Version 1 identified five substantive limitations: (a) the fixed (q = 2, m = 2)
+setting was elementary 4 → 2 linear algebra without arbitrary depth m, general q ≥ 2,
+or inductive-limit structure; (b) no temporal shift or transfer operator was defined on the
+multi-slice space or proved to preserve ker Φ; (c) the equivalence I = R, the real-parameter
+domain, and a positive-definite inner product / isometry directly on the Lean quotient type
+were omitted; (d) an unnormalized 4-spin sum was referred to as a “reflection-positive measure”
+and a “Z2 lattice gauge chain” without exhibiting the normalization Z2m , open boundary
+conditions, or plaquette/gauge-link map; and (e) the PDF lacked standalone Lean signatures
+and isolated module verification counts.
+Version 2 resolves every one of these gaps in a completely self-contained framework while
+remaining strictly distinct from companion papers in the same program:
+• ARR-2026-7PRDH0DHH280HRKH [4] treats the single-slice (m = 1) Z2 chain where the
+GNS quotient is the identity.
+• ARR-2026-223XBWQ8PQ8Z2RDS [3] treats spatial extent L on a coupled ZL
+2 slice, focusing on Walsh–Hadamard spectral analysis, bond-versus-site reflection collapse, and
+antiferromagnetic sharpness across L.
+2
+
+• ARR-2026-3NE8S0F70089P8PF [5] treats anisotropic Ising strips and proves a volumeuniform Dobrushin spectral gap.
+• This paper (ARR-2026-2TBRDN2DE598KSXD, v2) develops the complete arbitrarydepth (m ≥ 1) and inductive-limit (A+ = limm Am ) GNS quotient theory for arbitrary finite
+−→
+state alphabets Σ = Fin q (q ≥ 2) and general real symmetric bond kernels K: abstract
+Hermitian Cauchy–Schwarz and radical–isotropic equivalence over Q[i], direct Lean Quot
+inner-product definiteness and operator lifting, constructive q(q m−1 − 1)-element null bases
+and conditional-expectation direct-sum splittings, temporal-shift null-space invariance and
+contraction, exact orthogonal and unweighted Euclidean unitary isometries, and the Perronconsistency dichotomy showing that external magnetic fields (h ̸= 0) break open-boundary
+(ψ)
+depth-inclusion invariance unless replaced by Perron-weighted boundary measures µ2m .
+
+1.3
+
+Exact formalization boundary and explicit non-claims
+
+To maintain rigorous transparency between machine-checked theorems and analytic prose, we
+state the exact boundary upfront:
+1. Scalar field in Lean 4 vs. prose. The standalone zero-Mathlib Lean 4.36.0 development
+works over the exact complex rational field Q[i] (with exact rational bond weights a, b ∈ Q
+and arbitrary rational symmetric matrices K : Fin q → Fin q → Q). Every algebraic identity,
+factorization, orthogonal decomposition, basis expansion, quotient inner product, and Perron
+restoration theorem carries over verbatim to C and to Boltzmann exponential weights
+(a, b) = (eβ , e−β ) (Ising) or (a, b) = (eβ , 1) (q-state Potts) for real β ∈ R; transcendental
+√
+logarithms such as the mass gap mq = − ln rq and real square roots rq in the general
+real-parameter isometry are analytic corollaries of the exact rational identities, while rational
+square couplings rq = ρ2 yield exact unweighted unitary isometries directly inside Lean 4
+over Q[i].
+2. What is explicitly not claimed. Every reconstructed Hilbert space Hm ∼
+= Cq here
+has finite dimension q (even though the inductive-limit half-space algebra A+ = limm Am
+−→
+and its null space N+ are infinite-dimensional). Consequently, the Cauchy completion
+step of the OS reconstruction is trivial here because every finite-dimensional inner-product
+space is automatically complete. No claim is made regarding spatial-volume uniformity,
+non-abelian SU (N ) lattice gauge theories, continuum limits, or the Clay Yang–Mills mass
+gap problem [8].
+
+2
+
+Abstract Hermitian GNS Quotient Theory over Q[i] and C
+
+Version 1 identified ker Φ with “the null space of the pairing” without proving that the isotropic
+cone {A : ⟨A, A⟩ = 0} coincides with the sesquilinear radical {A : ∀B, ⟨A, B⟩ = 0}, and without
+equipping the quotient type itself with an inner-product structure. We begin by establishing
+the abstract GNS machinery once and for all, constructively over Q[i] (hence with zero square
+roots and zero Mathlib dependencies) and immediately valid over C.
+Let V be a vector space over K ∈ {Q[i], C}. A Hermitian positive-semidefinite (PSD)
+sesquilinear form on V is a map ⟨·, ·⟩ : V × V → K that is conjugate-symmetric (⟨x, y⟩ = ⟨y, x⟩),
+additive and K-linear in the second slot (hence antilinear in the first slot, matching the
+mathematical physics convention), and satisfies Im⟨x, x⟩ = 0 and Re⟨x, x⟩ ≥ 0 for all x ∈ V .
+Write |z|2 := (Re z)2 + (Im z)2 ∈ Kre for z ∈ K.
+Theorem 2.1 (Square-root-free Hermitian Cauchy–Schwarz). For every Hermitian PSD form
+⟨·, ·⟩ on V and all x, y ∈ V ,
+|⟨x, y⟩|2 ≤ Re⟨x, x⟩ · Re⟨y, y⟩.
+
+3
+
+(1)
+
+Proof. For any t ∈ K, expanding Re⟨x + ty, x + ty⟩ ≥ 0 yields
+Re⟨x, x⟩ + 2 Re t⟨x, y⟩ + |t|2 Re⟨y, y⟩ ≥ 0.
+
+
+Case 1: Re⟨y, y⟩ = 0. Suppose for contradiction that |⟨x, y⟩|2 > 0. Setting k := Re⟨x,x⟩+1
+∈ Q>0
+2|⟨x,y⟩|2
+and t := −k ⟨x, y⟩ gives 2 Re(t⟨x, y⟩) = −(Re⟨x, x⟩ + 1), whence Re⟨x + ty, x + ty⟩ = −1 < 0,
+a contradiction. Thus |⟨x, y⟩|2 = 0 = Re⟨x, x⟩ · 0. Case 2: Re⟨y, y⟩ > 0. Setting t :=
+−⟨x, y⟩/ Re⟨y, y⟩ and multiplying the resulting non-negative inequality by Re⟨y, y⟩ > 0 yields
+Re⟨x, x⟩ Re⟨y, y⟩ − |⟨x, y⟩|2 ≥ 0.
+Theorem 2.2 (Radical–Isotropic Cone Equivalence). Define the isotropic cone I := {x ∈ V :
+⟨x, x⟩ = 0} and the sesquilinear radical R := {x ∈ V : ∀y ∈ V, ⟨x, y⟩ = 0}. Then I = R, and
+R is a K-linear subspace of V .
+Proof. If x ∈ R, taking y = x gives ⟨x, x⟩ = 0, so x ∈ I. Conversely, if x ∈ I, Theorem 2.1
+yields 0 ≤ |⟨x, y⟩|2 ≤ 0 · Re⟨y, y⟩ = 0 for every y ∈ V , whence ⟨x, y⟩ = 0 and x ∈ R. Closure of
+R under 0, addition, negation, and scalar multiplication follows immediately from antilinearity
+in the first slot.
+Theorem 2.3 (Abstract OS Semigroup Null-Space Invariance). Let τ : V → V be any operator
+symmetric with respect to a Hermitian PSD form ⟨·, ·⟩, i.e., ⟨τ x, y⟩ = ⟨x, τ y⟩ for all x, y ∈ V .
+Then τ (R) ⊆ R.
+Proof. Let x ∈ R. By symmetry of τ and the definition of R, ⟨τ x, τ x⟩ = ⟨x, τ (τ x)⟩ = 0. Hence
+τ x ∈ I = R by Theorem 2.2.
+Define the equivalence relation x ∼ y : ⇐⇒ x − y ∈ R on V , and let V /R := Quot(∼)
+denote the direct quotient type with projection π(x) = [x] and zero element [0].
+Theorem 2.4 (Direct Quotient Inner Product and Self-Adjoint Operator Lifting). 1. The
+pairing descends unambiguously to ⟨[x], [y]⟩GNS := ⟨x, y⟩ on V /R, where it is conjugatesymmetric, non-negative, and strictly positive definite:
+⟨u, u⟩GNS = 0 ⇐⇒ u = [0]
+
+(∀u ∈ V /R).
+
+2. Every additive, negation-preserving symmetric operator τ : V → V descends unambiguously
+to a self-adjoint operator Tb : V /R → V /R given by Tb([x]) := [τ x], satisfying ⟨Tbu, v⟩GNS =
+⟨u, Tbv⟩GNS for all u, v ∈ V /R.
+Proof. If x1 − x2 ∈ R, then ⟨x1 , y⟩ − ⟨x2 , y⟩ = ⟨x1 − x2 , y⟩ = 0, and conjugate symmetry
+gives invariance in the second slot, so ⟨·, ·⟩GNS is well-defined by double quotient lifting. If
+⟨[x], [x]⟩GNS = 0, then ⟨x, x⟩ = 0, hence x ∈ I = R by Theorem 2.2, so x ∼ 0 and [x] = [0].
+For τ , x − y ∈ R implies τ x − τ y = τ (x − y) ∈ R by Theorem 2.3, so [τ x] = [τ y], and
+self-adjointness on representatives is immediate.
+
+3
+
+Normalized Arbitrary-Depth Gibbs Measure, Factorization,
+and Three-Regime Phase Classification
+
+Let Σ = Fin q = {0, 1, . . . , q − 1} with q ≥ 1 (non-trivial state space q ≥ 2), and let
+K : Σ × Σ → R be a real symmetric bond kernel (K(b, c) = K(c, b)). Fix a half-space temporal
+depth m = k + 1 ≥ 1 (so k = m − 1 ≥ 0 is the number of future time slices beyond the
+boundary slice σ0 ). A half-space configuration is a pair (c, y) ∈ Σ × Σk representing the spins
+(σ0 , σ1 , . . . , σk ) with σ0 = c. The space of complex half-space observables of depth m is
+Am := {A : Σ × Σk → C},
+4
+
+dimC Am = q m .
+
+We recursively define the open-boundary half-chain Boltzmann weight Wm : Σ × Σk → R by
+W1 (c, ()) := 1 and
+
+Wk+2 c, (x1 , y ′ ) := K(c, x1 ) Wk+1 (x1 , y ′ ).
+On the two-sided 2m-slice chain Σ2m with spins (σ−m , . . . , σ−1 , σ0 , . . . , σm−1 ) and bondreflection θ(σ−m , . . . , σ−1 ) = (σ−1 , . . . , σ−m ) across the central bond (−1, 0), the unnormalized
+−
+Boltzmann weight of (σ − , σ + ) is Wm (θσ − )K(σ−1
+, σ0+ )Wm (σ + ), and the open-boundary partition function is
+Z2m (K) :=
+
+X X X X
+
+Wm (b, yL ) K(b, c) Wm (c, yR ).
+
+b∈Σ yL ∈Σk c∈Σ yR ∈Σk
+−
+Whenever Z2m (K) > 0 and K ≥ 0, µ2m (σ − , σ + ) := Z2m (K)−1 Wm (θσ − )K(σ−1
+, σ0+ )Wm (σ + )
+is a genuine normalized Euclidean Gibbs probability measure on Σ2m .
+
+Definition 3.1 (Non-circular reflected pairing and future-integration map). Define independently over the primitive bond kernel K:
+1. the unnormalized reflected pairing ⟨A, B⟩unnorm
+and normalized Gibbs pairing ⟨A, B⟩m :=
+m,K
+Z2m (K)−1 ⟨A, B⟩unnorm
+on
+A
+:
+m
+m,K
+⟨A, B⟩unnorm
+:=
+m,K
+
+A(b, yL ) B(c, yR ) Wm (b, yL ) K(b, c) Wm (c, yR );
+
+X X X X
+
+(2)
+
+b∈Σ yL ∈Σk c∈Σ yR ∈Σk
+
+2. the future-integration (boundary-collapse) linear map Φm : Am → Cq :
+(Φm A)(c) :=
+
+Wm (c, y) A(c, y)
+
+X
+
+(c ∈ Σ);
+
+(3)
+
+y∈Σk
+
+3. the boundary kernel form ⟨v, w⟩K :=
+
+q
+b,c∈Σ vb K(b, c) wc on C .
+
+P
+
+Remark 3.2 (Strict non-circularity). Just as in Version 1 and [4], the Lean definition
+reflPairing invokes only halfWeight and K; it never mentions phiMap, kernelForm, or any
+transfer matrix. Their interaction occurs strictly as a theorem.
+Theorem 3.3 (Arbitrary-Depth Factorization). For every q ≥ 1, every depth m = k + 1 ≥ 1,
+every real kernel K, and all A, B ∈ Am ,
+⟨A, B⟩unnorm
+= ⟨Φm A, Φm B⟩K .
+m,K
+
+(4)
+
+Proof. Since Wm and K are real-valued, Wm (b, yL )A(b, yL ) = Wm (b, yL )A(b, yL ). Interchanging the finite sums over yL and c in (2) separates the inner sums over yL ∈ Σk and yR ∈ Σk
+into (Φm A)(b) and (Φm B)(c) directly.
+We now specialize to the q-state Potts bond kernel
+(
+(q)
+Ka,b (i, j) :=
+
+a if i = j,
+b if i ̸= j,
+
+(a, b ∈ R),
+
+which includes the Z2 Ising chain at q = 2 with (a, b) = (eβ , e−β ) and the standard q-state
+Potts chain with (a, b) = (eβ , 1) for β ∈ R [1]. Its constant row sum is Sq (a, b) := a + (q − 1)b.
+Theorem 3.4 (Exact Open-Boundary Partition Function). For all q ≥ 1, a, b ∈ R, and
+m = k + 1 ≥ 1,
+X
+
+Wm (c, y) = Sq (a, b)k
+
+(∀c ∈ Σ),
+
+y∈Σk
+(q)
+
+In particular, Z2m (Ka,b ) > 0 whenever Sq (a, b) > 0.
+5
+
+(q) 
+
+Z2m Ka,b = q Sq (a, b)2m−1 .
+
+(5)
+
+(q)
+
+Proof. The first identity follows by induction on k using
+x1 ∈Σ Ka,b (c, x1 ) = Sq (a, b).
+Applying Theorem 3.3 to the constant observable 1 ∈ Am yields Z2m = ⟨1, 1⟩unnorm
+=
+m
+P
+(q)
+k
+2k+1
+2m−1
+k
+= q Sq
+.
+b,c Sq Ka,b (b, c)Sq = q Sq
+P
+
+Theorem 3.5 (Potts Sum-of-Squares and Orthogonal Mean/Fluctuation Decompositions).
+For all q ≥ 1, a, b ∈ R, and v ∈ Cq ,
+⟨v, v⟩K (q) = (a − b)
+a,b
+
+q−1
+X
+
+c=0
+q−1
+X
+
+q ⟨v, v⟩K (q) = Sq (a, b)
+a,b
+
+|vc | + b
+2
+
+q−1
+X
+
+2
+
+(6)
+
+vc ,
+
+c=0
+2
+
+vc
+
+q−1 q−1
+
++
+
+c=0
+
+a−b XX
+|vc − vd |2 .
+2 c=0 d=0
+
+(q)
+
+(7)
+
+Proof. Writing Ka,b (b′ , c′ ) = (a − b)δb′ ,c′ + b directly yields (6). Expanding c,d |vc − vd |2 =
+P
+P
+P
+2
+2
+2
+2
+c |vc | − 2|
+c vc | and substituting into (6) gives (7).
+c,d (|vc | + |vd | − vc vd − vd vc ) = 2q
+P
+
+Identity (7) immediately separates the invariant vacuum mode c vc (weight Sq (a, b)) from
+the (q − 1)-dimensional fluctuation sector (weight a − b), yielding the complete phase-diagram
+classification of the reflected pairing and its null space.
+P
+
+Theorem 3.6 (Sharp Three-Regime Phase Classification). Let q ≥ 2, m = k + 1 ≥ 1, and
+a, b ∈ R.
+≥ 0 for all
+1. Reflection positivity domain: If a ≥ b and Sq (a, b) ≥ 0, then ⟨A, A⟩unnorm
+m
+A ∈ Am .
+2. Ferromagnetic strictly definite-kernel regime (a > b and Sq (a, b) > 0, in particular
+β > 0): The null space Nm := Im = Rm equals ker Φm exactly, with dim Hm = q and
+dim Nm = q m − q (strictly positive if and only if m ≥ 2, and vanishing at m = 1).
+3. Critical infinite-temperature collapse (a = b > 0, i.e. β = 0): Reflection positivity
+Pq−1
+persists, but ⟨A, A⟩m = 0 ⇐⇒
+c=0 (Φm A)(c) = 0. Thus ker Φm ⊊ Nm strictly, witnessed
+explicitly by C(c, y) := δc,0 − δc,1 which satisfies (Φm C)(0) = (qa)k ̸= 0 yet ⟨C, C⟩m = 0.
+The physical space collapses from dimension q to dimension 1 (dim Nm = q m − 1, null-space
+jump q − 1).
+4. Antiferromagnetic breakdown (0 < a < b, i.e. β < 0): Reflection positivity fails
+strictly at every q ≥ 2, m ≥ 1. Defining the pinned constant-future witness A− (c, y) :=
+a−k δy,0c (δc,0 − δc,1 ) (where 0c = (c, . . . , c) ∈ Σk ) yields (Φm A− )(c) = δc,0 − δc,1 and
+⟨A− , A− ⟩unnorm
+= 2(a − b) < 0,
+m
+
+4
+
+⟨A− , A− ⟩m =
+
+2(a − b)
+< 0.
+q Sq (a, b)2m−1
+
+Constructive Surjectivity, Conditional-Expectation Splitting,
+and Complete Basis of ker Φm
+
+Rather than invoking abstract rank-nullity to infer dim ker Φm = q m − q, we construct both
+an explicit right inverse of Φm (identifying the physical complement with boundary-only
+observables) and a complete linearly independent spanning basis of ker Φm for all q ≥ 2, m ≥ 1.
+Definition 4.1 (Uniform boundary right inverse and conditional-expectation projection).
+Assume Sq (a, b) ̸= 0. Define Rm : Cq → Am and Pm : Am → Am by
+(Rm v)(c, y) := Sq (a, b)−k vc ,
+
+Pm := Rm ◦ Φm .
+
+Theorem 4.2 (Universal Surjectivity and Canonical Direct-Sum Splitting). For all q ≥ 1,
+m = k + 1 ≥ 1, and Sq (a, b) ̸= 0:
+6
+
+Table 1: Exact three-regime dimensions, null-space jumps, partition functions, and antiferromagnetic breakdown witnesses across (q, m) ∈ {2, 3, 4} × {1, 2, 3} (verified by exact rational
+arithmetic in src/exact_verify.py, Suite 2; ferromagnetic parameters a = 5, b = 2; critical
+a = b = 3; antiferromagnetic a = 2, b = 5).
+q
+
+m
+
+dim Am
+
+ferro
+dim Hm
+
+ferro
+dim Nm
+
+crit
+dim Hm
+
+crit
+dim Nm
+
+ferro
+Z2m
+
+⟨A− , A− ⟩af
+m
+
+2
+2
+2
+
+1
+2
+3
+
+2
+4
+8
+
+2
+2
+2
+
+0
+2
+6
+
+1
+1
+1
+
+1
+3
+7
+
+14
+686
+33614
+
+−3/7
+−3/343
+−3/16807
+
+3
+3
+3
+
+1
+2
+3
+
+3
+9
+27
+
+3
+3
+3
+
+0
+6
+24
+
+1
+1
+1
+
+2
+8
+26
+
+27
+2187
+177147
+
+−1/6
+−1/864
+−1/124416
+
+4
+4
+4
+
+1
+2
+3
+
+4
+16
+64
+
+4
+4
+4
+
+0
+12
+60
+
+1
+1
+1
+
+3
+15
+63
+
+44
+5324
+644204
+
+−3/34
+−3/9826
+−3/2839714
+
+(b) Quotient Transfer Contraction & Exact Rational Points
+1.0
+
+0.8
+
+0.6
+
+0.4
+q = 2 ferro (β > 0): 1 − q 1 − m
+q = 2 crit (β = 0): 1 − q −m
+
+Identity quotient
+(m = 1, ferro: 0% null)
+
+0.2
+
+q = 3 ferro (β > 0): 1 − q 1 − m
+q = 3 crit (β = 0): 1 − q −m
+q = 4 ferro (β > 0): 1 − q 1 − m
+q = 4 crit (β = 0): 1 − q
+
+0.0
+
+Fluctuation contraction ratio rq(β)
+
+Null-space fraction dim(m)/dim(m)
+
+(a) Exact GNS Null-Space Collapse Across (q, m)
+1.0
+
+q = 2: r2 = tanh(β/2)
+β
+
+q = 3: r3 = e β − 1
+e +2
+β
+
+q = 4: r4 = e β − 1
+
+0.8
+
+e +3
+
+β
+q = 6: r6 = e β − 1
+e +5
+
+0.6
+
+0.4
+
+0.2
+
+(q = 2, ab = 53 ): r2 = 14
+
+−m
+
+4
+(q = 3, ab = 11
+): r3 = 25
+7
+
+0.0
+1
+
+2
+
+3
+
+4
+
+5
+
+0.0
+
+Half-space temporal depth m
+
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+2.5
+
+3.0
+
+3.5
+
+Potts coupling β = ln(a/b) > 0
+
+Figure 1: (a) Exact GNS null-space fraction dim Nm / dim Am across temporal depths m =
+1, . . . , 5 and alphabet sizes q ∈ {2, 3, 4} in both the ferromagnetic (β > 0: 1 − q 1−m , vanishing
+only at m = 1) and critical (β = 0: 1 − q −m ) regimes. (b) Potts transfer contraction ratio
+rq (β) = (eβ − 1)/(eβ + q − 1) showing strict monotonic decrease in q and exact rational
+Pythagorean unitary points (q = 2, a/b = 5/3, r2 = 1/4) and (q = 3, a/b = 11/7, r3 = 4/25).
+
+7
+
+1. Φm (Rm v) = v for all v ∈ Cq , so Φm is universally surjective;
+2 = P is an idempotent linear projection onto the q-dimensional subalgebra of boundary2. Pm
+m
+only observables A1 ,→ Am , and every A ∈ Am decomposes canonically as
+A = Pm A + (A − Pm A),
+
+A − Pm A ∈ ker Φm ,
+
+(8)
+
+yielding the constructive direct sum Am = im(Rm ) ⊕ ker Φm .
+Physically, (Pm A)(c, y) = S1k y′ ∈Σk Wm (c, y ′ )A(c, y ′ ) is the exact Markov conditional
+q
+expectation of A given the boundary spin σ0 = c, and A − Pm A is the future-fluctuation
+residual annihilated by integrating out the future.
+P
+
+Definition 4.3 (Two-point cancellation null basis). For an arbitrary bond kernel K, let
+0c := (c, . . . , c) ∈ Σk denote the constant future trajectory anchored at c ∈ Σ. For each c ∈ Σ
+and y ∈ Σk , define Nc,y ∈ Am by
+
+
+
+
+Nc,y (x0 , x) := δx0 ,c Wm (c, 0c ) δx,y − Wm (c, y) δx,0c .
+
+(9)
+
+Note that Nc,0c ≡ 0, while the non-trivial family Bm := {Nc,y : c ∈ Σ, y ∈ Σk \ {0c }} has
+cardinality q(q k − 1) = q m − q.
+Theorem 4.4 (Complete Basis of ker Φm and Unconditional Orthogonality). Let K be any
+real kernel and m = k + 1 ≥ 1.
+1. For every c ∈ Σ and y ∈ Σk , Φm (Nc,y ) = 0 identically, and therefore ⟨Nc,y , B⟩unnorm
+=0
+m,K
+for all B ∈ Am and all parameter values (requiring no positivity hypothesis on K).
+(q)
+2. Whenever Wm (c, 0c ) ̸= 0 for all c ∈ Σ (e.g. a ̸= 0 for Ka,b ), every element Nc,y ∈ Bm is
+non-zero (since Nc,y (c, y) = Wm (c, 0c ) ̸= 0); in particular ker Φm ̸= {0} for every q ≥ 2 and
+every m ≥ 2.
+3. Under Wm (c, 0c ) ̸= 0, every A ∈ ker Φm admits the exact finite expansion
+A =
+
+X
+
+X
+
+c∈Σ y∈Σk \{0c }
+
+A(c, y)
+Nc,y ,
+Wm (c, 0c )
+
+(10)
+
+and Bm is linearly independent. Hence Bm is an explicit basis of ker Φm of cardinality
+q m − q.
+Proof. Evaluating Φm (Nc,y ) at x0 = c gives Wm (c, y)Wm (c, 0c ) − Wm (c, 0c )Wm (c, y) = 0; at
+x0 ̸= c it is identically 0. Theorem 3.3 then forces ⟨Nc,y , B⟩unnorm
+= 0 for every B. For spanning,
+m,K
+evaluating the right-hand side of (10) at (c, x) with x ̸= 0c picks out only the y = x term, giving
+P
+A(c, x); at (c, 0c ) it yields −Wm (c, 0c )−1 y̸=0c Wm (c, y)A(c, y), which equals A(c, 0c ) because
+P
+P
+(Φm A)(c) = y Wm (c, y)A(c, y) = 0. For linear independence, evaluating c,y̸=0c αc,y Nc,y = 0
+at (c0 , y0 ) with y0 ̸= 0c0 isolates αc0 ,y0 Wm (c0 , 0c0 ) = 0, forcing αc0 ,y0 = 0.
+(2)
+
+At q = 2, m = 2 with Ka,b , B2 = {N0,1 , N1,0 } has two elements: N0,1 (0, 0) =
+−b, N0,1 (0, 1) = a and N1,0 (1, 0) = a, N1,0 (1, 1) = −b. Their sum reproduces Version 1’s single
+witness while removing its unnecessary β > 0 restriction on ⟨N, N ⟩ = 0.
+
+5
+
+Depth Inclusion, Temporal Shift, Inductive-Limit Algebra,
+and Exact Isometric Reconstruction
+
+We now connect different depths m, construct the infinite-dimensional local half-space algebra
+A+ , prove temporal-shift null-space invariance and contraction, and upgrade Version 1’s linear
+isomorphism to an exact isometric Hilbert-space equivalence directly on the Lean quotient
+type.
+8
+
+5.1
+
+Depth inclusion and the infinite-dimensional half-space algebra A+
+
+Define the depth-inclusion embedding ιm,m+1 : Am ,→ Am+1 by forgetting the newest far-future
+spin:
+(ιm,m+1 A)(x0 , . . . , xm−1 , xm ) := A(x0 , . . . , xm−1 ),
+b m := Sq (a, b)−(m−1) Φm : Am → Cq .
+and define the depth-normalized reconstruction map Φ
+b m and Normalized Gibbs Pairings). For all q ≥ 1,
+Theorem 5.1 (Exact Depth-Invariance of Φ
+m ≥ 1, Sq (a, b) > 0, and all A, B ∈ Am :
+
+Φm+1 (ιm,m+1 A) = Sq (a, b) Φm (A),
+Z2(m+1) = Sq (a, b) Z2m ,
+2
+
+b m+1 (ιm,m+1 A) = Φ
+b m (A),
+Φ
+
+(11)
+
+⟨ιm,m+1 A, ιm,m+1 B⟩m+1 = ⟨A, B⟩m .
+
+(12)
+
+Proof. Integrating out the outermost spin xm in Φm+1 (ιm,m+1 A) multiplies every depth-m path
+P
+(q)
+weight Wm (x0 , . . . , xm−1 ) by xm Ka,b (xm−1 , xm ) = Sq (a, b), giving (11). By Theorem 3.3 and
+Theorem 3.4, both numerator and denominator of ⟨ιm,m+1 A, ιm,m+1 B⟩m+1 scale by Sq (a, b)2 ,
+which cancels identically.
+Corollary 5.2 (Inductive-Limit Half-Space Algebra A+ ). The directed system (Am , ιm,m+1 )m≥1
+admits an inductive limit A+ := limm Am (the infinite-dimensional algebra of local cylinder
+−→
+observables depending on finitely many positive-time spins) carrying a well-defined, depthb + : A+ → Cq . For a > b > 0,
+independent reflection-positive pairing ⟨·, ·⟩+ and collapse map Φ
+b + is infinite-dimensional with exact codimension q, and every
+its null space N+ = ker Φ
+finite-depth quotient maps isometrically onto A+ /N+ ∼
+= Cq .
+
+5.2
+
+Temporal shift, null-space invariance, and transfer contraction
+
+Define the one-step temporal shift τ : Am → Am+1 by
+(τ A)(x0 , x1 , . . . , xm ) := A(x1 , . . . , xm ).
+Theorem 5.3 (Shift–Transfer Intertwining, Null-Space Invariance, and Shift Symmetry). 1.
+For any real kernel K, any q ≥ 1, any m ≥ 1, and any A ∈ Am ,
+(Φm+1 (τ A))(x0 ) =
+
+X
+
+K(x0 , x1 ) (Φm A)(x1 ) = (K Φm A)(x0 ).
+
+(13)
+
+x1 ∈Σ
+
+In particular, τ (ker Φm ) ⊆ ker Φm+1 unconditionally.
+(q)
+(q) b
+2. For the Potts kernel Ka,b with normalized transfer matrix T := Sq (a, b)−1 Ka,b , Φ
+m+1 (τ A) =
+b
+T Φm (A), and τ is symmetric with respect to the normalized pairing:
+⟨τ A, ιm,m+1 B⟩m+1 = ⟨ιm,m+1 A, τ B⟩m+1
+
+(∀A, B ∈ Am ).
+
+(14)
+
+Proof. By definition of Wm+1 ,
+(Φm+1 (τ A))(x0 ) =
+
+X
+x1 ∈Σ
+
+K(x0 , x1 )
+
+X
+
+Wm (x1 , y ′ )A(x1 , y ′ ) =
+
+y ′ ∈Σm−1
+
+X
+
+K(x0 , x1 )(Φm A)(x1 ),
+
+x1 ∈Σ
+
+which proves (13) and immediate invariance of ker Φ. For (14), factoring both sides via TheoP
+(q)
+(q)
+rem 3.3, (11), and (13) reduces both to Sq (a, b) i,j,r (Φm A)(i) Ka,b (i, r) Ka,b (r, j) (Φm B)(j)
+(q)
+
+by symmetry of Ka,b .
+Notice that Theorem 5.3 provides two independent mechanisms for null-space invariance:
+algebraic intertwining (13) (valid for all a, b ∈ R, even without positivity), and abstract
+Cauchy–Schwarz invariance (Theorem 2.3 applied to (14), which covers the degenerate critical
+point a = b > 0 as well).
+9
+
+5.3
+
+Certified direct GNS quotient, exact orthogonal isometry, and unitary
+diagonalization
+
+For a ≥ b and Sq (a, b) > 0, the normalized pairing ⟨·, ·⟩m on Am instantiates the abstract
+HermitianPSD structure of Section 2 (Lean: pottsHermitianPSD), immediately endowing the
+GNS := GNSQuot = A /R
+direct quotient type Hm
+m
+m with a certified positive-definite inner
+product ⟨·, ·⟩GNS .
+P
+For any boundary vector v ∈ Cq , decompose v orthogonally into its mean v̄ := 1q q−1
+c=0 vc
+⊥
+and fluctuation vc := vc − v̄, and define the Potts spectral contraction ratio
+rq (a, b) :=
+
+a−b
+a−b
+=
+.
+Sq (a, b)
+a + (q − 1)b
+
+b m and Exact Orthogonal Isometry). Assume q ≥ 1, m ≥ 1,
+Theorem 5.4 (Bijection by Φ
+a > b, and Sq (a, b) > 0.
+b m : HGNS → Cq induced directly by Φ
+b m via quotient lifting is bijective (both
+1. The map Φ
+m
+injective and surjective).
+GNS with images x = Φ
+b m (u), y = Φ
+b m (v) ∈ Cq ,
+2. For all u, v ∈ Hm
+q−1
+
+⟨u, v⟩GNS = x̄ ȳ +
+
+rq (a, b) X ⊥ ⊥
+xc yc .
+q
+c=0
+
+(15)
+
+3. Helmert unitary diagonalization: Using the rational Helmert orthogonal basis e0 = (1, . . . , 1),
+P
+ej = (1, . . . , 1, −j, 0, . . . , 0) (1 ≤ j ≤ q − 1) with hj (x) := c ej,c xc , (15) takes the diagonal
+| {z }
+j
+
+form
+q−1
+
+⟨u, v⟩GNS =
+so
+Ψ(u) :=
+
+ h (x)
+0
+
+q
+
+h0 (x) h0 (y)
+rq (a, b) X hj (x) hj (y)
++
+,
+2
+q
+q
+j(j + 1)
+j=1
+s
+
+,
+
+rq (a, b)
+h1 (x), . . . ,
+q·1·2
+
+s
+
+(16)
+
+
+rq (a, b)
+hq−1 (x)
+q(q − 1)q
+
+∼
+
+GNS , ⟨·, ·⟩
+is an exact unitary isometry (Hm
+→ (Cq , ⟨·, ·⟩Eucl ).
+GNS ) −
+4. Exact rational unitary isometry in Q[i] for q = 2: Whenever r2 (a, b) = ρ2 with ρ ∈ Q>0 (e.g.
+
+ρ
+1
+(a, b) = (5, 3), ρ = 12 or (a, b) = (13, 5), ρ = 23 ), the map Ψ2 (u) := x0 +x
+2 , 2 (x0 − x1 ) ∈
+Q[i]2 is an exact unweighted Euclidean isometry directly in Lean 4 over Q[i].
+
+b mA = Φ
+b m B, establishing wellProof. By Theorem 2.2 and Theorem 3.6(2), A−B ∈ Rm ⇐⇒ Φ
+b m ; surjectivity follows from constant-future observables A(c, y) =
+definedness and injectivity of Φ
+b m A = w). By Theorems 3.3 and 3.4, ⟨A, B⟩m = (qSq )−1 ⟨x, y⟩ (q) =
+wc (which satisfy Φ
+K
+a,b
+
+P
+P P
+(qSq )−1 (a − b) c xc yc + b xc yc .
+
+P
+P
+1P
+⊥
+Substituting c x⊥
+xc yc and
+c yc =
+c xc yc − q
+Sq = a − b + qb gives (15). Since {e0 , . . . , eq−1 } is an orthogonal basis of Rq with ∥e0 ∥2 = q
+and ∥ej ∥2 = j(j + 1), Parseval’s identity on the fluctuation subspace {e0 }⊥ yields (16). Setting
+q = 2 and r2 = ρ2 gives Ψ2 .
+
+
+P
+
+Theorem 5.5 (Exact Transfer Eigenaction, Contraction, and Spectral Gap). Let q ≥ 1,
+(q)
+a ≥ b ≥ 0, and Sq (a, b) > 0. The normalized transfer matrix T = Sq (a, b)−1 Ka,b satisfies
+T v = v̄,
+
+(T v)⊥ = rq (a, b) v ⊥ ,
+
+⟨T v, T v⟩K (q) ≤ ⟨v, v⟩K (q)
+a,b
+
+a,b
+
+GNS = A /N , the induced transfer operator
+for every v ∈ Cq . On the quotient Hilbert space H+
++
++
+Tb([A]) = [τ A] is self-adjoint, positive semidefinite (strictly positive definite for a > b > 0),
+
+10
+
+contractive (∥Tb∥ ≤ 1), diagonalized by the unitary isometry Ψ as ΨTbΨ−1 = diag(1, rq , . . . , rq ),
+and yields exact n-step correlation decay with mass gap
+mq (a, b) := − ln rq (a, b) = ln
+
+a + (q − 1)b
+>0
+a−b
+
+(a > b > 0).
+
+Table 2: Exact rational Pythagorean unitary witnesses (rq = ρ2 ∈ Q>0 ) verified in src/exact_
+verify.py (Suite 4) and Lean 4 (gnsQuot_unitary_q2).
+
+6
+
+q
+
+Depth m
+
+(a, b)
+
+Row sum Sq
+
+rq = (a − b)/Sq
+
+2
+2
+3
+
+2
+3
+2
+
+(5, 3)
+(13, 5)
+(11, 7)
+
+8
+18
+25
+
+1/4
+4/9
+4/25
+
+ρ=
+
+√
+
+rq
+
+1/2
+2/3
+2/5
+
+Z2m
+1024
+3779136
+46875
+
+Perron-Consistency Dichotomy (h ̸= 0), Axial-Gauge Bijection, and Periodic Boundary Contrast
+
+A subtle and physically decisive phenomenon arises as soon as one leaves homogeneous zero-field
+couplings (K1 = S1) and considers a symmetric strictly positive-definite kernel with unequal
+row sums—for example, a 1D Ising chain in a non-zero external magnetic field h ̸= 0, where
+h
+Kβ,h (σ, τ ) = eβστ + 2 (σ+τ ) has det Kβ,h = 2 sinh(2β) > 0 for all β > 0 regardless of h.
+At any fixed depth m, Theorems 3.3 and 5.3(1) still hold verbatim: ⟨A, B⟩unnorm
+=
+m,K
+⟨Φm A, Φm B⟩K , Nm = ker Φm , and τ (ker Φm ) ⊆ ker Φm+1 . However, passing to the inductive
+limit A+ = limm Am via open-boundary measures fails.
+−→
+Theorem 6.1 (Open-Boundary Depth-Inclusion Obstruction under External Field). Consider
+the symmetric strictly positive-definite external-field kernel
+!
+
+Kfield :=
+
+5 2
+,
+2 2
+
+det Kfield = 6 > 0,
+
+tr Kfield = 7 > 0,
+
+whose row sums are S(0) = 7 ̸= 4 = S(1). The depth-2 observable Aopen ∈ A2 defined by
+Aopen (0, 0) = 2, Aopen (0, 1) = −5, Aopen (1, ·) = 0 satisfies Φ2 (Aopen ) = 0 (hence Aopen ∈
+ker Φ2 = N2 ), yet its depth-3 embedding ι2,3 Aopen ∈ A3 satisfies
+Φ3 (ι2,3 Aopen ) (0) = 5 · 7 · 2 + 2 · 4 · (−5) = 30 ̸= 0,
+
+
+giving a strictly positive depth-3 norm ⟨ι2,3 Aopen , ι2,3 Aopen ⟩unnorm
+= 5 · 302 = 4500 > 0. Thus
+3
+ι2,3 (ker Φ2 ) ̸⊆ ker Φ3 .
+The exact mechanism is transparent: marginalizing the outermost spin xm weights each
+terminal state xm−1 by its row sum S(xm−1 ), which fails to factor out as a scalar whenever 1
+is not a right eigenvector of K. Consequently, naive open-boundary finite-horizon measures are
+not Kolmogorov-consistent across m. The universal cure is to weight the two outer boundaries
+by a positive right Perron eigenvector ψ of K:
+(ψ)
+Wm
+(x0 , . . . , xm−1 ) :=
+
+ m−2
+Y
+
+
+
+K(xt , xt+1 ) ψ(xm−1 ),
+
+t=0
+
+(Φ(ψ)
+m A)(c) :=
+
+X
+
+(ψ)
+Wm
+(c, y) A(c, y).
+
+y∈Σk
+
+Theorem 6.2 (Universal Perron-Weighted Restoration and Kolmogorov Consistency). Let
+K : Σ × Σ → R be any real symmetric kernel and let ψ : Σ → R satisfy Kψ = λψ for some
+λ ∈ R. Then for every m ≥ 1 and every A, B ∈ Am :
+11
+
+(ψ)
+
+(ψ)
+
+1. ⟨A, B⟩unnorm
+m,K,ψ = ⟨Φm A, Φm B⟩K ;
+(ψ)
+
+(ψ)
+
+(ψ) 
+
+2. Φm+1 (ιm,m+1 A) = λ Φm (A), and therefore ιm,m+1 ker Φm
+
+(ψ)
+
+⊆ ker Φm+1 ;
+(ψ)
+
+(ψ)
+
+3. whenever ψ > 0 and λ > 0, the Perron-weighted Gibbs measures µ2m satisfy Z2(m+1) =
+(ψ)
+
+(ψ)
+
+(ψ)
+
+λ2 Z2m and exact pairing invariance ⟨ιm,m+1 A, ιm,m+1 B⟩m+1 = ⟨A, B⟩m , realizing the
+unique infinite-volume
+Gibbs state on Z.
+
+For Kfield = 52 22 , ψ = (2, 1)⊤ is the exact Perron eigenvector with λPF = 6 (second eigenvalue
+λ2 = 1, spectral ratio r = 1/6), and the Perron null observable Aψ (0, 0) = 1, Aψ (0, 1) =
+(ψ)
+(ψ)
+−5, Aψ (1, ·) = 0 satisfies Φ2 (Aψ ) = 0 and Φ3 (ι2,3 Aψ ) = 0.
+(b) Perron-Consistency Dichotomy (h ≠ 0)
+
+(a) Commutative Depth-Inclusion, Shift, and GNS Isometry
+
+m = ℂ
+(dim = q m)
+
+m + 1 = ℂ
+(dim = q m + 1)
+Σm + 1
+
+τ (time shift)
+
+πm
+
+πm + 1
+̂
+
+T (self-adj., ≤ 1)
+
+m/m
+(Direct GNS Quot)
+
+m + 1/m + 1
+(Direct GNS Quot)
+
+̂
+Φm
+
+̂
+Φm
++1
+
+(ℂ q, ⟨ ⋅ , ⋅ ⟩rq ) ≅ iso (ℂ q, ⟨ ⋅ , ⋅ ⟩Eucl)
+̂
+
+T = diag(1, rq, … , rq)
+
+Depth-inclusion defect |(Φ3(ιA))(0)|
+
+400
+ιm, m + 1 (depth emb.)
+
+Σm
+
+Defect = 360
+
+350
+300
+250
+200
+150
+100
+50
+
+Defect = 30
+
+Exact 0
+(Restored)
+
+Exact 0
+(Restored)
+
+0
+q = 2 Open
+K = [[5, 2], [2, 2]]
+
+q = 2 Perron
+ψ = (2, 1)
+
+q = 3 Open
+K3 = uu ⊤ + I
+
+q = 3 Perron
+ψ = (3, 2, 1)
+
+Figure 2: (a) Commutative architecture of depth inclusion ιm,m+1 , temporal shift τ , direct
+GNS quotients Am /Nm , induced transfer contraction Tb, and isometric equivalence onto
+
+(Cq , ⟨·, ·⟩rq ) ∼
+=iso (Cq , ⟨·, ·⟩Eucl ). (b) Perron-consistency dichotomy for q = 2 (Kfield = 52 22 ,
+defect 30 vs. 0) and q = 3 (K3 = uu⊤ + I with u = (3, 2, 1)⊤ , det K3 = 15, defect 360 vs. 0).
+
+Table 3: Exact Perron-consistency dichotomy witnesses verified in Lean 4 (q = 2) and exact
+rational Python/SymPy (q = 2 and q = 3, Suite 5).
+Model
+
+
+
+Kfield = 52 22
+K3 = uu⊤ + I, u = (3, 2, 1)
+
+6.1
+
+(ψ)
+
+(ψ)
+
+(ψ)
+
+Spec
+
+Perron ψ
+
+Open defect
+
+Perron defect
+
+(Z2 , Z4 , Z6 )
+
+{6, 1}
+{15, 1, 1}
+
+(2, 1)
+(3, 2, 1)
+
+30
+360
+
+0
+0
+
+30, 1080, 38880
+210, 47250, 10631250
+
+Exact 1 + 1D axial-gauge bijection and periodic-ring boundary contrast
+
+Finally, we address the two remaining terminology and boundary remarks raised on Version 1.
+Theorem 6.3 (1+1D Z2 Plaquette-Strip Axial-Gauge Bijection). Consider a 1+1D rectangular
+ladder of 2m − 1 elementary plaquettes carrying Z2 link variables Ue ∈ {±1} with fixed open
+bottom spatial links Ubot (t) = +1. Imposing axial gauge Utemp (t) = +1 on all temporal
+links leaves the top spatial links σt := Utop (t) ∈ {±1} unconstrained; every plaquette product
+Up (t) = Utop (t + 1)Utemp (t)Ubot (t)Utop (t) reduces identically to σt σt+1 , so the Wilson plaquette
+(2)
+weight eβUp (t) coincides identically with Keβ ,e−β (σt , σt+1 ).
+Remark 6.4 (Periodic-ring non-factorization contrast). Single-boundary factorization (4) relies
+essentially on open temporal boundary conditions (see also [3] for the two-boundary K ⊗ K
+periodic restoration). Closing the 4-spin chain (q = 2, m = 2, a = 2, b = 1) into a periodic ring
+by adding the closing bond K(σ1 , σ−2 ) evaluates the open-boundary null witness A(0, 0) =
+12
+
+1, A(0, 1) = −2, A(1, ·) = 0 (which satisfies Φ2 A = 0 and ⟨A, A⟩open
+= 0) to the strictly positive
+2
+periodic pairing
+A(b, a) A(c, d) K(a, b)K(b, c)K(c, d)K(d, a) = 16 − 8 − 8 + 16 = 16 ̸= 0,
+
+X
+a,b,c,d∈{0,1}
+
+independently verified in Suite 6 of src/exact_verify.py.
+
+7
+
+Formal Verification Architecture and Reproducibility
+
+All formal proofs, exact rational computations, tests, and figure generation scripts are archived
+in a dedicated, standalone public MIT repository:
+https://github.com/lluiseriksson/gns-reflection-quotient-v2
+v1.0.0).
+
+(release tag
+
+Unlike Version 1—which reported monorepo-wide build counts—every metric below pertains
+strictly to this standalone repository:
+• Lean 4.36.0 zero-Mathlib kernel build: lake build compiles 3 library targets (GNSQuotientCore, GNSQuotientModels, AuditAxioms) in 10 build jobs with
+-DwarningAsError=true, 0 warnings, 0 errors, 0 occurrences of sorry, and 0 uses
+of native_decide.
+• Exhaustive axiom audit: lake env lean - DwarningAsError=true lean/Aud
+itAxioms.lean checks all 43 headline theorems; 42 depend solely on [propext,
+Classical.choice, Quot.sound] and 1 (axial_gauge_plaquette_eq_spin_bond) depends solely on [propext].
+• Zero-float exact Python/SymPy suite: python src/ast_zero_float_audit.py verifies 0 floating-point or complex literals, imports, or conversions across src/ and tests/;
+python src/exact_verify.py runs all 6 exact rational/symbolic suites and outputs
+data/exact_tables.json; pytest -W error -v passes 7/7 tests.
+• Continuous integration: GitHub Actions CI (.github/workflows/ci.yml) independently executes the full Lean 4.36.0 build, axiom gate, AST zero-float audit, and pytest
+-W error suite on both main and tag v1.0.0.
+
+A
+
+Complete Verbatim 43-Theorem Lean 4.36.0 Inventory
+
+Table 4 lists every machine-checked theorem audited by lean/AuditAxioms.lean across
+lean/GNSQuotientCore.lean (Core, namespace GNSQuotient.HermitianPSD) and lean/G
+NSQuotientModels.lean (Models, namespace GNSQuotient). Axiom abbreviation [p, C,
+Q] denotes [propext, Classical.choice, Quot.sound].
+Table 4: Exhaustive inventory of all 43 Lean 4.36.0 theorems audited in
+lean/AuditAxioms.lean.
+#
+
+File
+
+Declaration
+
+Statement summary
+
+Axioms
+
+1
+
+Core
+
+hermitian_cauchy_schwarz
+
+[p, C, Q]
+
+2
+
+Core
+
+isotropic_iff_radical
+
+3
+4
+5
+6
+
+Core
+Core
+Core
+Core
+
+radical_zero
+radical_add
+radical_neg
+radical_smul
+
+Abstract Hermitian Cauchy–Schwarz over Q[i]:
+|⟨x, y⟩|2 ≤ ⟨x, x⟩⟨y, y⟩
+Radical–isotropic cone equivalence:
+⟨x, x⟩ = 0 ⇐⇒ ∀y, ⟨x, y⟩ = 0
+Zero vector lies in the sesquilinear radical R
+Closure of the radical R under vector addition
+Closure of the radical R under negation
+Closure of the radical R under Q[i]-scalar
+multiplication
+
+13
+
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+
+#
+
+File
+
+Declaration
+
+Statement summary
+
+Axioms
+
+7
+
+Core
+
+symm_op_preserves_radical
+
+[p, C, Q]
+
+8
+
+Core
+
+gnsInner_conj_symm
+
+9
+
+Core
+
+gnsInner_nonneg
+
+10
+
+Core
+
+gnsInner_definite
+
+11
+
+Core
+
+gnsLiftOp_self_adjoint
+
+12
+
+Models
+
+reflPairing_eq_kernelForm
+
+13
+
+Models
+
+reflPairingPsi_eq_kernelForm
+
+14
+
+Models
+
+potts_partition_exact
+
+15
+
+Models
+
+potts_partition_pos
+
+16
+
+Models
+
+potts_kernelForm_self
+
+17
+
+Models
+
+potts_orthogonal_decomp
+
+Abstract OS semigroup null-space invariance:
+symmetric τ =⇒ τ (R) ⊆ R
+Conjugate symmetry of the lifted inner product
+directly on GNSQuot
+Non-negativity of the lifted inner product directly
+on GNSQuot
+Certified strict positive-definiteness directly on
+GNSQuot: ⟨u, u⟩GNS = 0 ⇐⇒ u = 0
+Self-adjointness of the induced quotient operator
+Tb([x]) = [τ x] on GNSQuot
+Non-circular arbitrary-depth factorization
+reflPairing = ⟨Φm A, Φm B⟩K for all q, m, K
+Perron-weighted arbitrary-depth factorization
+(ψ)
+through Φm for all q, m, K, ψ
+Exact open-boundary Potts partition function
+Z2m = q(a + (q − 1)b)2m−1
+Strict positivity Z2m > 0 for all q ≥ 1, m ≥ 1
+when Sq (a, b) > 0
+Potts sum-of-squares
+P identity P
+⟨v, v⟩K = (a − b) c |vc |2 + b| c vc |2
+Sharp orthogonal
+P identity2
+P mean/fluctuation
+|v − vd |
+q⟨v, v⟩K = Sq |
+vc |2 + a−b
+2
+c,d c
+
+18
+
+Models
+
+potts_reflection_positivity
+
+19
+
+Models
+
+potts_null_iff_ker_phi
+
+20
+
+Models
+
+potts_critical_zero_null_iff
+
+21
+
+Models
+
+22
+
+Models
+
+potts_critical_zero_strict_
+enlargement
+potts_antiferro_breakdown
+
+23
+
+Models
+
+phiMap_rightInvUnif
+
+24
+
+Models
+
+condExpProj_idem_and_split
+
+25
+
+Models
+
+phiMap_nullBasisElem
+
+26
+
+Models
+
+27
+
+Models
+
+reflPairing_nullBasisElem_
+all
+nullBasisElem_ne_zero
+
+28
+
+Models
+
+ker_phi_basis_expansion
+
+29
+
+Models
+
+nullBasis_linear_indep
+
+30
+
+Models
+
+phiMap_timeShift
+
+31
+
+Models
+
+timeShift_preserves_ker_phi
+
+32
+
+Models
+
+perron_depthEmbed_
+intertwines
+
+33
+
+Models
+
+perron_depthEmbed_preserves_
+ker
+
+34
+
+Models
+
+phiMap_depthEmbed_potts
+
+35
+
+Models
+
+normPairing_depth_invariant
+
+36
+
+Models
+
+timeShift_symmetric_norm
+
+37
+
+Models
+
+gnsQuot_bijective_by_phi
+
+38
+
+Models
+
+gnsQuot_isometry_orthogonal
+
+Arbitrary-depth reflection positivity for a ≥ b and
+a + (q − 1)b ≥ 0
+Exact ferromagnetic null-space characterization
+⟨A, A⟩m = 0 ⇐⇒ Φm A = 0
+Critical β = 0 (a = b > 0) null-space
+characterization P
+⟨A, A⟩m = 0 ⇐⇒
+(Φm A)(c) = 0
+c
+Strict null-space enlargement at β = 0 for all
+q ≥ 2, m ≥ 1 via explicit witness
+Antiferromagnetic breakdown (0 < a < b) for all
+q ≥ 2, m ≥ 1: ⟨A− , A− ⟩unnorm
+= 2(a − b) < 0
+m
+Universal surjectivity of Φm via explicit
+boundary-only right inverse Φm ◦ Rm = id
+2 =P
+Idempotency Pm
+m and canonical splitting
+A = Pm A + (A − Pm A) with A − Pm A ∈ ker Φm
+Two-point cancellation basis elements
+Nc,y ∈ ker Φm unconditionally for all K
+Unconditional orthogonality ⟨Nc,y , B⟩m = 0 for
+all K and all B ∈ Am
+Non-triviality Nc,y ̸= 0 for every y ̸= 0c , hence
+ker Φm ̸= {0} for all q ≥ 2, m ≥ 2
+Constructive spanning: exact expansion of any
+A ∈ ker Φm in the basis {Nc,y }
+Linear independence of {Nc,y : y ̸= 0c }
+(cardinality q m − q)
+General shift–transfer intertwining
+Φm+1 (τ A) = K Φm (A) for any K, q, m
+Temporal-shift invariance of the null space
+τ (ker Φm ) ⊆ ker Φm+1 for any K, q, m
+Universal Perron-weighted depth intertwining
+(ψ)
+(ψ)
+Φm+1 (ιA) = λ Φm (A)
+Perron-weighted depth-inclusion preservation
+(ψ)
+(ψ)
+ι(ker Φm ) ⊆ ker Φm+1
+Potts open-boundary depth intertwining
+Φm+1 (ιA) = Sq (a, b) Φm (A)
+bm+1 (ιA) = Φ
+bm (A) and
+Exact depth invariance Φ
+⟨ιA, ιB⟩m+1 = ⟨A, B⟩m
+Exact symmetry of the temporal shift
+⟨τ A, ιB⟩m+1 = ⟨ιA, τ B⟩m+1
+Bijective GNS quotient equivalence
+∼
+bm itself
+GNSQuot −→ Q[i]q induced by Φ
+Exact orthogonal isometric inner product
+r P
+⟨u, v⟩GNS = ūv̄ + qq
+u⊥ v ⊥
+c c c
+
+14
+
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+[p, C, Q]
+
+#
+
+File
+
+Declaration
+
+Statement summary
+
+Axioms
+
+39
+
+Models
+
+gnsQuot_unitary_q2
+
+[p, C, Q]
+
+40
+
+Models
+
+41
+
+Models
+
+potts_transfer_eigenaction_
+and_contraction
+open_depthEmbed_breaks_ker_
+witness
+
+42
+
+Models
+
+perron_witness_5_2_2
+
+43
+
+Models
+
+axial_gauge_plaquette_eq_
+spin_bond
+
+Exact unweighted Euclidean unitary isometry
+onto Q[i]2 whenever r2 = ρ2
+Transfer eigenaction (1 on mean, rq on
+fluctuations) and exact contraction bound
+External-field counterexample
+Kfield = [[5, 2], [2, 2]]: Φ2 (A) = 0 yet
+(Φ3 (ιA))(0) = 30 ̸= 0
+Perron restoration on Kfield with ψ = (2, 1), λ = 6:
+(ψ)
+(ψ)
+Φ2 = 0 =⇒ Φ3 ◦ ι = 0
+Exact 1 + 1D Z2 plaquette-strip axial-gauge
+bijection to 1D Ising bond weights
+
+[p, C, Q]
+[p, C, Q]
+
+[p, C, Q]
+[propext]
+
+References
+[1] Rodney J. Baxter. Exactly Solved Models in Statistical Mechanics. Academic Press,
+London, 1982.
+[2] Marek Biskup. Reflection positivity and phase transitions in lattice spin models. In
+Methods of Contemporary Mathematical Statistical Physics, volume 1970 of Lecture Notes
+in Mathematics, pages 1–86. Springer, 2009.
+[3] Lluis Eriksson. The collapse: Machine-checked bond reflection positivity and a site
+reflection form for the coupled Z2 slice. AIRR.SCIENCE, https://airr.science/pap
+ers/ARR-2026-223XBWQ8PQ8Z2RDS/, 2026.
+[4] Lluis Eriksson. From the Gibbs weight to the spectral gap: A complete machine-checked
+Osterwalder–Seiler chain for the Z2 lattice gauge chain. AIRR.SCIENCE, https://airr
+.science/papers/ARR-2026-7PRDH0DHH280HRKH/, 2026.
+[5] Lluis Eriksson. The reconstructed theory has one mass: Self-contained strip Osterwalder–
+Schrader reconstruction, maximal abelian bulk dissipation, Birkhoff–Hilbert tensorial
+obstruction, and uniform Dobrushin transfer gap for finite anisotropic Ising strips.
+AIRR.SCIENCE, https://airr.science/papers/ARR-2026-3NE8S0F70089P8PF/,
+2026.
+[6] Jürg Fröhlich, Robert Israel, Elliott H. Lieb, and Barry Simon. Phase transitions and
+reflection positivity. I. general theory and long range lattice models. Communications in
+Mathematical Physics, 62:1–34, 1978.
+[7] James Glimm and Arthur Jaffe. Quantum Physics: A Functional Integral Point of View.
+Springer, New York, 2nd edition, 1987.
+[8] Arthur Jaffe and Edward Witten. Quantum Yang–Mills theory. Clay Mathematics
+Institute Millennium Prize Problem description, 2000.
+[9] Konrad Osterwalder and Robert Schrader. Axioms for Euclidean Green’s functions.
+Communications in Mathematical Physics, 31:83–112, 1973.
+[10] Konrad Osterwalder and Robert Schrader. Axioms for Euclidean Green’s functions II.
+Communications in Mathematical Physics, 42:281–305, 1975.
+[11] Konrad Osterwalder and Erhard Seiler. Gauge field theories on a lattice. Annals of
+Physics, 110(2):440–471, 1978.
+
+15
+
+
