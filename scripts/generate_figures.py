@@ -78,7 +78,7 @@ def make_fig1() -> None:
     ax2.set_ylim(0.0, 1.02)
     ax2.set_xlabel(r"Potts coupling $\beta = \ln(a/b) > 0$")
     ax2.set_ylabel(r"Fluctuation contraction ratio $r_q(\beta)$")
-    ax2.set_title(r"(b) Quotient Transfer Contraction & Exact Rational Points")
+    ax2.set_title(r"(b) Transfer Contraction & Exact Rational-Square Points")
     ax2.grid(True, linestyle=":", alpha=0.45)
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=8.0)
 
@@ -118,8 +118,10 @@ def make_fig2() -> None:
     ax1.annotate("", xy=(7.95, 3.85), xytext=(7.95, 4.8), arrowprops=dict(arrowstyle="->", lw=1.2, color="#444444"))
     ax1.text(8.55, 4.32, r"$\pi_{m+1}$", ha="center", fontsize=8.2)
 
-    ax1.annotate("", xy=(6.2, 3.12), xytext=(3.6, 3.12), arrowprops=dict(arrowstyle="->", lw=1.3, color="#8b1e3f"))
-    ax1.text(4.9, 3.38, r"$\widehat{T}$ (self-adj., $\leq 1$)", ha="center", fontsize=8.0, color="#8b1e3f")
+    ax1.annotate("", xy=(6.2, 3.38), xytext=(3.6, 3.38), arrowprops=dict(arrowstyle="->", lw=1.3, color="#1f4e79"))
+    ax1.text(4.9, 3.60, r"$\overline{\iota}$ (isometry)", ha="center", fontsize=7.8, color="#1f4e79")
+    ax1.annotate("", xy=(6.2, 2.86), xytext=(3.6, 2.86), arrowprops=dict(arrowstyle="->", lw=1.3, color="#8b1e3f"))
+    ax1.text(4.9, 2.46, r"$\overline{\tau} \leftrightarrow \widehat{T}$ ($\leq 1$)", ha="center", fontsize=7.8, color="#8b1e3f")
 
     ax1.annotate("", xy=(3.7, 1.7), xytext=(2.2, 2.45), arrowprops=dict(arrowstyle="->", lw=1.3, color="#2a7b4c"))
     ax1.text(2.25, 1.95, r"$\overline{\widehat{\Phi}_m}$", ha="center", fontsize=8.3, color="#2a7b4c")

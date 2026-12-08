@@ -8,7 +8,7 @@ Standalone zero-Mathlib Lean 4.36.0 formalization and zero-floating-point exact 
 
 ## Verification Highlights
 
-- **Lean 4.36.0 (Zero Mathlib):** 43 audited theorems across `lean/GNSQuotientCore.lean` (11 core theorems) and `lean/GNSQuotientModels.lean` (32 model & reconstruction theorems), built with `-DwarningAsError=true`, `0 sorry`, `0 warnings`, `0 native_decide`, and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
+- **Lean 4.36.0 (Zero Mathlib):** 44 audited theorems across `lean/GNSQuotientCore.lean` (11 core theorems) and `lean/GNSQuotientModels.lean` (33 model & reconstruction theorems), built with `-DwarningAsError=true`, `0 sorry`, `0 warnings`, `0 native_decide`, and axioms strictly within `[propext, Classical.choice, Quot.sound]`.
 - **Zero-Float Exact Python/SymPy:** AST-audited exact `Fraction`/`sympy.Rational` verification across 6 quantitative suites (`src/exact_verify.py`), 7/7 `pytest -W error` tests passing (`tests/test_exact_verify.py`), producing `data/exact_tables.json`.
 - **Reproducible Vector Figures & Manuscript:** `scripts/generate_figures.py` produces the two vector PDFs in `figures/`; `paper.tex` + `references.bib` compile to `paper.pdf`.
 

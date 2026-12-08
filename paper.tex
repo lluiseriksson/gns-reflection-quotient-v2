@@ -59,11 +59,11 @@ The Osterwalder--Schrader / Osterwalder--Seiler reconstruction passes from a ref
 This Version~2 completely rebuilds the mathematical and machine-checked development for arbitrary finite state alphabets $|\Sigma|=q\ge 2$, arbitrary temporal depth $m\ge 1$, and general real symmetric bond kernels $K$, proving six self-contained results:
 (i) \emph{Abstract Hermitian GNS theory over $\Qi$ and $\C$}: square-root-free Cauchy--Schwarz, exact equivalence of the isotropic cone $\Ical$ and sesquilinear radical $\Rcal$, abstract null-space invariance $\tau(\Rcal)\subseteq\Rcal$ for any symmetric shift, and a direct Lean \texttt{Quot} inner-product type with certified strict positive definiteness and self-adjoint operator lifting;
 (ii) \emph{Normalized arbitrary-depth factorization and sharp three-regime phase classification}: for $q$-state Potts kernels $K_{a,b}^{(q)}$ with exact open-boundary partition function $Z_{2m}=q(a+(q-1)b)^{2m-1}$, an orthogonal mean/fluctuation identity yields reflection positivity for $a\ge b,\, S_q=a+(q-1)b\ge 0$, exact null space $\Ncal_m=\ker\Phi_m$ ($\dim\Ncal_m=q^m-q$) in the ferromagnetic regime $a>b>0$, critical rank-$1$ collapse ($\dim\Ncal_m=q^m-1$) at $a=b>0$, and explicit negative-norm breakdown $\inner{A^-}{A^-}_m^{\mathrm{unnorm}}=2(a-b)<0$ for $0<a<b$;
-(iii) \emph{Constructive splitting and complete null basis}: an explicit boundary-only right inverse $R_m$ gives the idempotent conditional-expectation projection $P_m=R_m\circ\Phi_m$ ($\Acal_m=\operatorname{im}R_m\oplus\ker\Phi_m$), and $q(q^{m-1}-1)$ two-point cancellation witnesses $N_{c,y}$ form an unconditionally orthogonal, linearly independent spanning basis of $\ker\Phi_m$;
-(iv) \emph{Inductive-limit half-space algebra, temporal shift, and exact isometric reconstruction}: depth inclusions $\iota_{m,m+1}$ preserve normalized pairings and $\widehat{\Phi}_m$, yielding an infinite-dimensional half-space algebra $\Acal_+=\varinjlim_m \Acal_m$ with infinite-dimensional null space $\Ncal_+$, while the temporal shift $\tau$ satisfies $\Phi_{m+1}(\tau A)=K\Phi_m(A)$, preserves $\ker\Phi$, is symmetric, descends to a self-adjoint contraction $\widehat{T}$ with exact fluctuation contraction ratio $r_q=(a-b)/S_q$, and the quotient map induced by $\widehat{\Phi}_m$ is an exact orthogonal isometry (and unweighted Euclidean unitary isometry whenever $r_q=\rho^2$, e.g.\ $q=2,a=5,b=3$ and $q=3,a=11,b=7$);
+(iii) \emph{Constructive splitting and complete null basis}: an explicit boundary-only right inverse $R_m$ gives the idempotent conditional-expectation projection $P_m=R_m\circ\Phi_m$ ($\Acal_m=\operatorname{im}R_m\oplus\ker\Phi_m$), and $q(q^{m-1}-1)$ two-point cancellation witnesses $N_{c,y}$ form a linearly independent spanning basis of $\ker\Phi_m$ that is unconditionally orthogonal to all of $\Acal_m$ under the reflected pairing;
+(iv) \emph{Inductive-limit half-space algebra, temporal shift, and exact isometric reconstruction}: depth inclusions $\iota_{m,m+1}$ preserve normalized pairings and $\widehat{\Phi}_m$, yielding an infinite-dimensional half-space algebra $\Acal_+=\varinjlim_m \Acal_m$ with infinite-dimensional null space $\Ncal_+$, while the temporal shift $\tau$ satisfies $\Phi_{m+1}(\tau A)=K\Phi_m(A)$, preserves $\ker\Phi$, is symmetric, descends to a self-adjoint contraction $\widehat{T}$ with exact fluctuation contraction ratio $r_q=(a-b)/S_q$, and the quotient map induced by $\widehat{\Phi}_m$ is an exact orthogonal isometry (and for $q=2$, an unweighted Euclidean unitary isometry directly over $\Qi$ whenever $r_2=\rho^2$, e.g.\ $a=5,b=3$, alongside a Helmert unitary diagonalization over $\C$ for all $q\ge 2$);
 (v) \emph{Perron-consistency dichotomy under external fields ($h\neq 0$)}: naive open-boundary depth inclusion breaks $\ker\Phi$ whenever $\mathbf{1}$ is not a right eigenvector of $K$, proved by the exact positive-definite witness $K_{\mathrm{field}}=\bigl(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\bigr)$ ($\det=6$, $(\Phi_3(\iota A))(0)=30\neq 0$) and universally restored for all $K$ by Perron-weighted boundary measures $\mu_{2m}^{(\psi)}$ ($\psi=(2,1)$, $\lambda_{\mathrm{PF}}=6$); and
 (vi) \emph{Exact $1+1$D axial-gauge bijection and periodic-ring contrast}.
-All 43 headline theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\path{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_\allowbreak{}decide}, standard axioms only) and cross-checked by an AST-audited zero-floating-point Python/SymPy suite (6 suites, 7/7 \texttt{pytest -W error}). All claims remain strictly within finite-state 1D lattice chains; no claims are made regarding spatial-volume uniformity, non-trivial infinite-dimensional Hilbert-space completion, $SU(N)$ gauge theories, continuum limits, or the Yang--Mills mass gap.
+All 44 headline theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\path{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_\allowbreak{}decide}, standard axioms only) and cross-checked by an AST-audited zero-floating-point Python/SymPy suite (6 suites, 7/7 \texttt{pytest -W error}). All claims remain strictly within finite-state 1D lattice chains; no claims are made regarding spatial-volume uniformity, non-trivial infinite-dimensional Hilbert-space completion, $SU(N)$ gauge theories, continuum limits, or the Yang--Mills mass gap.
 \end{abstract}
 
 \section{Introduction and Scope Boundary}
@@ -93,7 +93,7 @@ Version~2 resolves every one of these gaps in a completely self-contained framew
 \subsection{Exact formalization boundary and explicit non-claims}
 To maintain rigorous transparency between machine-checked theorems and analytic prose, we state the exact boundary upfront:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Scalar field in Lean~4 vs.\ prose.} The standalone zero-Mathlib Lean~4.36.0 development works over the exact complex rational field $\Qi$ (with exact rational bond weights $a,b\in\Q$ and arbitrary rational symmetric matrices $K:\mathrm{Fin}\,q\to\mathrm{Fin}\,q\to\Q$). Every algebraic identity, factorization, orthogonal decomposition, basis expansion, quotient inner product, and Perron restoration theorem carries over verbatim to $\C$ and to Boltzmann exponential weights $(a,b)=(e^\beta, e^{-\beta})$ (Ising) or $(a,b)=(e^\beta,1)$ ($q$-state Potts) for real $\beta\in\R$; transcendental logarithms such as the mass gap $m_q=-\ln r_q$ and real square roots $\sqrt{r_q}$ in the general real-parameter isometry are analytic corollaries of the exact rational identities, while rational square couplings $r_q=\rho^2$ yield exact unweighted unitary isometries directly inside Lean~4 over $\Qi$.
+  \item \textbf{Exact boundary between Lean~4 proofs and analytic/algebraic prose.} The standalone zero-Mathlib Lean~4.36.0 development works over $\Qi$ (with exact rational bond weights $a,b\in\Q$ and arbitrary rational symmetric matrices $K:\mathrm{Fin}\,q\to\mathrm{Fin}\,q\to\Q$) and machine-checks all 44 finite-depth declarations catalogued in Appendix~\ref{app:lean}, including the exact commutativity $\tau\circ\iota=\iota\circ\tau$ (\texttt{timeShift\_\allowbreak{}depthEmbed\_\allowbreak{}comm}) and the unweighted Euclidean unitary isometry over $\Qi^2$ for $q=2$ whenever $r_2=\rho^2$ (\texttt{gnsQuot\_\allowbreak{}unitary\_\allowbreak{}q2}). The following extensions are proved in self-contained prose (and cross-checked symbolically in Python/SymPy where applicable) rather than formalized in Lean~4: (a) passing from $\Qi$ to $\C$ and exponential weights $a=e^\beta$; (b) the set-theoretic inductive limit $\Acal_+,\Ncal_+,\Hcal_+^{\mathrm{GNS}}$ and lifted operator $\widehat{T}$ on $\Hcal_+^{\mathrm{GNS}}$ (Corollary~\ref{cor:inductive}, Theorem~\ref{thm:transfer}); (c) the $\C$-valued Helmert unitary map $\Psi$ for general $q\ge 2$ (Theorem~\ref{thm:isometry}(3), which cannot descend to $\Qi$ for $q=3$ by a 3-adic valuation obstruction noted in Remark~\ref{rem:q3-obstruction}); (d) the transcendental mass gap $m_q=-\ln r_q$ (Theorem~\ref{thm:transfer}); (e) the Kolmogorov extension and Perron--Frobenius infinite-volume Gibbs corollary (Theorem~\ref{thm:perron-restore}(3b)); and (f) the $q=3$ witness in Table~\ref{tab:perron} and periodic-ring check in Remark~\ref{rem:periodic}.
   \item \textbf{What is explicitly not claimed.} Every reconstructed Hilbert space $\Hcal_m\cong\C^q$ here has finite dimension $q$ (even though the inductive-limit half-space algebra $\Acal_+=\varinjlim_m\Acal_m$ and its null space $\Ncal_+$ are infinite-dimensional). Consequently, the Cauchy completion step of the OS reconstruction is trivial here because every finite-dimensional inner-product space is automatically complete. No claim is made regarding spatial-volume uniformity, non-abelian $SU(N)$ lattice gauge theories, continuum limits, or the Clay Yang--Mills mass gap problem~\cite{JaffeWitten2000}.
 \end{enumerate}
 
@@ -118,7 +118,7 @@ For any $t\in\mathbb{K}$, expanding $\operatorname{Re}\inner{x+ty}{x+ty}\ge 0$ y
 \[
   \operatorname{Re}\inner{x}{x} + 2\operatorname{Re}\!\big(t\inner{x}{y}\big) + |t|^2 \operatorname{Re}\inner{y}{y} \ge 0.
 \]
-\emph{Case 1: $\operatorname{Re}\inner{y}{y}=0$.} Suppose for contradiction that $|\inner{x}{y}|^2 > 0$. Setting $k := \frac{\operatorname{Re}\inner{x}{x}+1}{2|\inner{x}{y}|^2}\in\Q_{>0}$ and $t := -k\,\overline{\inner{x}{y}}$ gives $2\operatorname{Re}(t\inner{x}{y}) = -(\operatorname{Re}\inner{x}{x}+1)$, whence $\operatorname{Re}\inner{x+ty}{x+ty} = -1 < 0$, a contradiction. Thus $|\inner{x}{y}|^2 = 0 = \operatorname{Re}\inner{x}{x}\cdot 0$.
+\emph{Case 1: $\operatorname{Re}\inner{y}{y}=0$.} Suppose for contradiction that $|\inner{x}{y}|^2 > 0$. Setting $k := \frac{\operatorname{Re}\inner{x}{x}+1}{2|\inner{x}{y}|^2}\in\mathbb{K}_{\mathrm{re},>0}$ (i.e.\ $\Q_{>0}$ when $\mathbb{K}=\Qi$ and $\R_{>0}$ when $\mathbb{K}=\C$) and $t := -k\,\overline{\inner{x}{y}}$ gives $2\operatorname{Re}(t\inner{x}{y}) = -(\operatorname{Re}\inner{x}{x}+1)$, whence $\operatorname{Re}\inner{x+ty}{x+ty} = -1 < 0$, a contradiction. Thus $|\inner{x}{y}|^2 = 0 = \operatorname{Re}\inner{x}{x}\cdot 0$.
 \emph{Case 2: $\operatorname{Re}\inner{y}{y}>0$.} Setting $t := -\overline{\inner{x}{y}}/\operatorname{Re}\inner{y}{y}$ and multiplying the resulting non-negative inequality by $\operatorname{Re}\inner{y}{y}>0$ yields $\operatorname{Re}\inner{x}{x}\operatorname{Re}\inner{y}{y} - |\inner{x}{y}|^2 \ge 0$.
 \end{proof}
 
@@ -288,7 +288,7 @@ $q$ & $m$ & $\dim\Acal_m$ & $\dim\Hcal_m^{\mathrm{ferro}}$ & $\dim\Ncal_m^{\math
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_nullspace_and_spectrum.pdf}
-  \caption{(a) Exact GNS null-space fraction $\dim\Ncal_m/\dim\Acal_m$ across temporal depths $m=1,\dots,5$ and alphabet sizes $q\in\{2,3,4\}$ in both the ferromagnetic ($\beta>0$: $1-q^{1-m}$, vanishing only at $m=1$) and critical ($\beta=0$: $1-q^{-m}$) regimes. (b) Potts transfer contraction ratio $r_q(\beta)=(e^\beta-1)/(e^\beta+q-1)$ showing strict monotonic decrease in $q$ and exact rational Pythagorean unitary points $(q=2,a/b=5/3,r_2=1/4)$ and $(q=3,a/b=11/7,r_3=4/25)$.}
+  \caption{(a) Exact GNS null-space fraction $\dim\Ncal_m/\dim\Acal_m$ across temporal depths $m=1,\dots,5$ and alphabet sizes $q\in\{2,3,4\}$ in both the ferromagnetic ($\beta>0$: $1-q^{1-m}$, vanishing only at $m=1$) and critical ($\beta=0$: $1-q^{-m}$) regimes. (b) Potts transfer contraction ratio $r_q(\beta)=(e^\beta-1)/(e^\beta+q-1)$ showing strict monotonic decrease in $q$ and exact rational-square-ratio points $(q=2,a/b=5/3,r_2=1/4)$ (exact $\Qi$-unitary) and $(q=3,a/b=11/7,r_3=4/25)$ (rational Helmert weights).}
   \label{fig:null-spec}
 \end{figure}
 
@@ -379,8 +379,12 @@ Integrating out the outermost spin $x_m$ in $\Phi_{m+1}(\iota_{m,m+1}A)$ multipl
 
 \begin{corollary}[Inductive-Limit Half-Space Algebra $\Acal_+$]
 \label{cor:inductive}
-The directed system $(\Acal_m, \iota_{m,m+1})_{m\ge 1}$ admits an inductive limit $\Acal_+ := \varinjlim_m \Acal_m$ (the infinite-dimensional algebra of local cylinder observables depending on finitely many positive-time spins) carrying a well-defined, depth-independent reflection-positive pairing $\inner{\cdot}{\cdot}_+$ and collapse map $\widehat{\Phi}_+:\Acal_+\to\C^q$. For $a>b>0$, its null space $\Ncal_+=\ker\widehat{\Phi}_+$ is infinite-dimensional with exact codimension $q$, and every finite-depth quotient maps isometrically onto $\Acal_+/\Ncal_+ \cong \C^q$.
+Assume $q\ge 1$, $a\ge b$, and $S_q(a,b)>0$. The directed system $(\Acal_m, \iota_{m,m+1})_{m\ge 1}$ admits an inductive limit $\Acal_+ := \varinjlim_m \Acal_m$ (the infinite-dimensional space of local cylinder observables depending on finitely many positive-time spins) carrying a well-defined, depth-independent reflection-positive pairing $\inner{\cdot}{\cdot}_+$ and collapse map $\widehat{\Phi}_+:\Acal_+\to\C^q$. Moreover, the temporal shift $\tau_m:\Acal_m\to\Acal_{m+1}$ satisfies the exact commutativity $\tau_{m+1}\circ\iota_{m,m+1} = \iota_{m+1,m+2}\circ\tau_m$ (machine-checked in Lean as \texttt{timeShift\_\allowbreak{}depthEmbed\_\allowbreak{}comm}) and therefore induces a linear endomorphism $\tau_+:\Acal_+\to\Acal_+$. For $q\ge 2$ and $a>b>0$, the null space $\Ncal_+=\ker\widehat{\Phi}_+$ is infinite-dimensional with exact codimension $q$, and every finite-depth quotient $\Acal_m/\Ncal_m$ maps isometrically onto $\Hcal_+^{\mathrm{GNS}}:=\Acal_+/\Ncal_+\cong\C^q$.
 \end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:depth}, $\widehat{\Phi}_{m+1}\circ\iota_{m,m+1}=\widehat{\Phi}_m$ and $\inner{\iota_{m,m+1}A}{\iota_{m,m+1}B}_{m+1}=\inner{A}{B}_m$, so $\widehat{\Phi}_m$ and $\inner{\cdot}{\cdot}_m$ descend unambiguously to the direct limit $\Acal_+=\varinjlim_m\Acal_m$. For any $A\in\Acal_m$ and $(x_0,x_1,\dots,x_{m+1})\in\Sigma^{m+2}$, both $(\tau_{m+1}(\iota_{m,m+1}A))(x_0,\dots,x_{m+1})$ and $(\iota_{m+1,m+2}(\tau_m A))(x_0,\dots,x_{m+1})$ equal $A(x_1,\dots,x_m)$, proving $\tau_{m+1}\circ\iota_{m,m+1}=\iota_{m+1,m+2}\circ\tau_m$ and lifting $\tau$ to $\tau_+:\Acal_+\to\Acal_+$. Since $\dim\ker\Phi_m = q^m - q \to \infty$ as $m\to\infty$ for $q\ge 2$ while $\widehat{\Phi}_+$ maps onto $\C^q$, $\Ncal_+=\bigcup_m\ker\Phi_m$ is infinite-dimensional of codimension $q$. Because $\iota_{m,m+1}$ preserves $\inner{\cdot}{\cdot}_m$ and $\widehat{\Phi}_m$ is already surjective at $m=1$, each canonical map $\Acal_m/\Ncal_m\to\Acal_+/\Ncal_+$ is a surjective isometry.
+\end{proof}
 
 \subsection{Temporal shift, null-space invariance, and transfer contraction}
 Define the \emph{one-step temporal shift} $\tau : \Acal_m \to \Acal_{m+1}$ by
@@ -397,7 +401,7 @@ Define the \emph{one-step temporal shift} $\tau : \Acal_m \to \Acal_{m+1}$ by
     \label{eq:intertwine}
   \end{equation}
   In particular, $\tau(\ker\Phi_m) \subseteq \ker\Phi_{m+1}$ unconditionally.
-  \item For the Potts kernel $K_{a,b}^{(q)}$ with normalized transfer matrix $T := S_q(a,b)^{-1}K_{a,b}^{(q)}$, $\widehat{\Phi}_{m+1}(\tau A) = T\,\widehat{\Phi}_m(A)$, and $\tau$ is symmetric with respect to the normalized pairing:
+  \item For the Potts kernel $K_{a,b}^{(q)}$ with $S_q(a,b)\neq 0$ and normalized transfer matrix $T := S_q(a,b)^{-1}K_{a,b}^{(q)}$, $\widehat{\Phi}_{m+1}(\tau A) = T\,\widehat{\Phi}_m(A)$, and $\tau$ is symmetric with respect to the normalized pairing:
   \begin{equation}
     \inner{\tau A}{\iota_{m,m+1} B}_{m+1} \;=\; \inner{\iota_{m,m+1} A}{\tau B}_{m+1} \qquad (\forall A,B\in\Acal_m).
     \label{eq:shift-symm}
@@ -410,7 +414,7 @@ By definition of $W_{m+1}$,
 \[
   (\Phi_{m+1}(\tau A))(x_0) = \sum_{x_1\in\Sigma} K(x_0,x_1)\sum_{y'\in\Sigma^{m-1}} W_m(x_1,y') A(x_1,y') = \sum_{x_1\in\Sigma} K(x_0,x_1)(\Phi_m A)(x_1),
 \]
-which proves~\eqref{eq:intertwine} and immediate invariance of $\ker\Phi$. For~\eqref{eq:shift-symm}, factoring both sides via Theorem~\ref{thm:factor},~\eqref{eq:phi-depth}, and~\eqref{eq:intertwine} reduces both to $S_q(a,b)\sum_{i,j,r} \overline{(\Phi_m A)(i)}\, K_{a,b}^{(q)}(i,r)\, K_{a,b}^{(q)}(r,j)\, (\Phi_m B)(j)$ by symmetry of $K_{a,b}^{(q)}$.
+which proves~\eqref{eq:intertwine} and immediate invariance of $\ker\Phi$. For~\eqref{eq:shift-symm}, factoring both sides via Theorem~\ref{thm:factor},~\eqref{eq:phi-depth}, and~\eqref{eq:intertwine} reduces both sides to $Z_{2(m+1)}^{-1} S_q(a,b)\sum_{i,j,r} \overline{(\Phi_m A)(i)}\, K_{a,b}^{(q)}(i,r)\, K_{a,b}^{(q)}(r,j)\, (\Phi_m B)(j)$ (where $Z_{2(m+1)}=q S_q(a,b)^{2m+1}$) by symmetry of $K_{a,b}^{(q)}$.
 \end{proof}
 
 Notice that Theorem~\ref{thm:shift} provides \emph{two} independent mechanisms for null-space invariance: algebraic intertwining~\eqref{eq:intertwine} (valid for all $a,b\in\R$, even without positivity), and abstract Cauchy--Schwarz invariance (Theorem~\ref{thm:abs-shift} applied to~\eqref{eq:shift-symm}, which covers the degenerate critical point $a=b>0$ as well).
@@ -451,21 +455,32 @@ Assume $q\ge 1$, $m\ge 1$, $a>b$, and $S_q(a,b)>0$.
 By Theorem~\ref{thm:rad-iso} and Theorem~\ref{thm:three-regimes}(2), $A-B\in\Rcal_m \iff \widehat{\Phi}_m A = \widehat{\Phi}_m B$, establishing well-definedness and injectivity of $\overline{\widehat{\Phi}_m}$; surjectivity follows from constant-future observables $A(c,y)=w_c$ (which satisfy $\widehat{\Phi}_m A = w$). By Theorems~\ref{thm:factor} and~\ref{thm:Z}, $\inner{A}{B}_m = (q S_q)^{-1}\inner{x}{y}_{K_{a,b}^{(q)}} = (q S_q)^{-1}\big((a-b)\sum_c\overline{x_c}y_c + b\,\overline{\sum x_c}\sum y_c\big)$. Substituting $\sum_c \overline{x^\perp_c}y^\perp_c = \sum_c\overline{x_c}y_c - \frac{1}{q}\overline{\sum x_c}\sum y_c$ and $S_q = a-b+qb$ gives~\eqref{eq:ortho-iso}. Since $\{e_0,\dots,e_{q-1}\}$ is an orthogonal basis of $\R^q$ with $\|e_0\|^2=q$ and $\|e_j\|^2=j(j+1)$, Parseval's identity on the fluctuation subspace $\{e_0\}^\perp$ yields~\eqref{eq:helmert}. Setting $q=2$ and $r_2=\rho^2$ gives $\Psi_2$.
 \end{proof}
 
+\begin{remark}[Arithmetic obstruction to unweighted $\Qi$-unitary isometry for $q=3$]
+\label{rem:q3-obstruction}
+While the Helmert diagonalization~\eqref{eq:helmert} holds with exact rational weights over $\Qi$ for every $q\ge 2$ (for example, at $q=3, a=11, b=7$, $r_3=4/25=(2/5)^2$ yields rational Helmert weights $(1/9,\,2/75,\,2/225)$), passing to an \emph{unweighted} Euclidean unitary isometry onto $\Qi^q$ is not possible for general $q\ge 3$ even when $r_q=\rho^2$. Indeed, at $q=3$ the Gram matrix of $\inner{\cdot}{\cdot}_{\mathrm{GNS}}$ in the standard basis of $\Qi^3$ has determinant $\det G = r_3^2/27$, whose $3$-adic valuation is $v_3(\det G) = 2v_3(r_3) - 3 \equiv 1 \pmod 2$. Since $3\equiv 3\pmod 4$ is inert in $\Qi$, every Hermitian norm $\det(U^*U) = |\det U|^2$ of a $\Qi$-matrix $U$ has even $3$-adic valuation, ruling out any $\Qi$-linear unweighted Euclidean isometry for $q=3$. Over $\C$, of course, the real square roots in Theorem~\ref{thm:isometry}(3) always exist for $a>b$ and $S_q(a,b)>0$.
+\end{remark}
+
 \begin{theorem}[Exact Transfer Eigenaction, Contraction, and Spectral Gap]
 \label{thm:transfer}
-Let $q\ge 1$, $a\ge b\ge 0$, and $S_q(a,b)>0$. The normalized transfer matrix $T = S_q(a,b)^{-1}K_{a,b}^{(q)}$ satisfies
-\[
-  \overline{Tv} = \bar{v}, \qquad (Tv)^\perp = r_q(a,b)\, v^\perp, \qquad \inner{Tv}{Tv}_{K_{a,b}^{(q)}} \le \inner{v}{v}_{K_{a,b}^{(q)}}
-\]
-for every $v\in\C^q$. On the quotient Hilbert space $\Hcal_+^{\mathrm{GNS}}=\Acal_+/\Ncal_+$, the induced transfer operator $\widehat{T}([A])=[\tau A]$ is self-adjoint, positive semidefinite (strictly positive definite for $a>b>0$), contractive ($\|\widehat{T}\|\le 1$), diagonalized by the unitary isometry $\Psi$ as $\Psi\widehat{T}\Psi^{-1}=\operatorname{diag}(1, r_q, \dots, r_q)$, and yields exact $n$-step correlation decay with mass gap
-\[
-  m_q(a,b) := -\ln r_q(a,b) = \ln\!\frac{a+(q-1)b}{a-b} > 0 \qquad (a>b>0).
-\]
+Let $q\ge 1$, $a\ge b\ge 0$, and $S_q(a,b)>0$, and write $\mathrm{avg}(v) := \frac{1}{q}\sum_{c=0}^{q-1} v_c$.
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{Boundary eigenaction and contraction (Lean: \texttt{potts\_\allowbreak{}transfer\_\allowbreak{}eigenaction\_\allowbreak{}and\_\allowbreak{}contraction}):} The normalized transfer matrix $T = S_q(a,b)^{-1}K_{a,b}^{(q)}$ satisfies
+  \[
+    \mathrm{avg}(Tv) = \mathrm{avg}(v), \qquad (Tv)^\perp = r_q(a,b)\, v^\perp, \qquad \inner{Tv}{Tv}_{K_{a,b}^{(q)}} \le \inner{v}{v}_{K_{a,b}^{(q)}}
+  \]
+  for every $v\in\C^q$.
+  \item \emph{Quotient transfer operator on $\Hcal_+^{\mathrm{GNS}}=\Acal_+/\Ncal_+$:} By Theorems~\ref{thm:direct-quot} and~\ref{thm:shift} and Corollary~\ref{cor:inductive}, $\tau_+$ descends to a self-adjoint, positive-semidefinite contraction $\widehat{T}([A])=[\tau_+ A]$ ($\|\widehat{T}\|\le 1$). At the critical point $a=b>0$, $\dim\Hcal_+^{\mathrm{GNS}}=1$ and $\widehat{T}=\mathrm{id}_{\C}$.
+  \item \emph{Unitary diagonalization ($a>b\ge 0$):} When $a>b\ge 0$ (so $S_q(a,b)>0$ and $\dim\Hcal_+^{\mathrm{GNS}}=q$), $\widehat{T}$ is strictly positive definite and the unitary isometry $\Psi:\Hcal_+^{\mathrm{GNS}}\xrightarrow{\sim}\C^q$ of Theorem~\ref{thm:isometry}(3) diagonalizes it as $\Psi\widehat{T}\Psi^{-1}=\operatorname{diag}(1, r_q, \dots, r_q)$.
+  \item \emph{Correlation decay and mass gap ($q\ge 2,\, a>b>0$):} For $q\ge 2$ and $a>b>0$, we have $0 < r_q(a,b) < 1$, and the $(q-1)$-dimensional fluctuation sector exhibits exact $n$-step correlation decay $\inner{u^\perp}{\widehat{T}^n v^\perp}_{\mathrm{GNS}} = r_q(a,b)^n \inner{u^\perp}{v^\perp}_{\mathrm{GNS}}$ with strictly positive mass gap
+  \[
+    m_q(a,b) := -\ln r_q(a,b) = \ln\!\frac{a+(q-1)b}{a-b} > 0.
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{table}[htbp]
 \centering
-\caption{Exact rational Pythagorean unitary witnesses ($r_q = \rho^2 \in \Q_{>0}$) verified in \texttt{src/exact\_\allowbreak{}verify.py} (Suite~4) and Lean~4 (\texttt{gnsQuot\_\allowbreak{}unitary\_\allowbreak{}q2}).}
+\caption{Exact rational-square-ratio witnesses ($r_q = \rho^2 \in \Q_{>0}$) verified in \texttt{src/exact\_\allowbreak{}verify.py} (Suite~4); for $q=2$ these yield exact unweighted $\Qi$-unitary isometries in Lean~4 (\texttt{gnsQuot\_\allowbreak{}unitary\_\allowbreak{}q2}), while for $q=3$ they yield exact rational Helmert weights (Remark~\ref{rem:q3-obstruction}).}
 \label{tab:unitary}
 \small
 \begin{tabular}{@{}ccccccc@{}}
@@ -512,7 +527,8 @@ Let $K:\Sigma\times\Sigma\to\R$ be any real symmetric kernel and let $\psi:\Sigm
 \begin{enumerate}[leftmargin=*,nosep]
   \item $\inner{A}{B}_{m,K,\psi}^{\mathrm{unnorm}} = \inner{\Phi_m^{(\psi)}A}{\Phi_m^{(\psi)}B}_K$;
   \item $\Phi_{m+1}^{(\psi)}(\iota_{m,m+1} A) = \lambda\,\Phi_m^{(\psi)}(A)$, and therefore $\iota_{m,m+1}\big(\ker\Phi_m^{(\psi)}\big)\subseteq\ker\Phi_{m+1}^{(\psi)}$;
-  \item whenever $\psi>0$ and $\lambda>0$, the Perron-weighted Gibbs measures $\mu_{2m}^{(\psi)}$ satisfy $Z_{2(m+1)}^{(\psi)} = \lambda^2 Z_{2m}^{(\psi)}$ and exact pairing invariance $\inner{\iota_{m,m+1}A}{\iota_{m,m+1}B}_{m+1}^{(\psi)} = \inner{A}{B}_m^{(\psi)}$, realizing the unique infinite-volume Gibbs state on $\Z$.
+  \item \emph{Finite-horizon normalization and pairing invariance:} whenever $Z_{2m}^{(\psi)} := \sum_{b,c}\psi_b (K^{2m-1})_{bc}\psi_c \neq 0$ and $\lambda\neq 0$, the Perron-weighted partition functions satisfy $Z_{2(m+1)}^{(\psi)} = \lambda^2 Z_{2m}^{(\psi)}$ and the normalized pairings satisfy $\inner{\iota_{m,m+1}A}{\iota_{m,m+1}B}_{m+1}^{(\psi)} = \inner{A}{B}_m^{(\psi)}$ for all $A,B\in\Acal_m$;
+  \item \emph{Kolmogorov probability consistency and infinite-volume Gibbs measure (analytic corollary):} assuming additionally $K(i,j)\ge 0$ for all $i,j\in\Sigma$, $\psi>0$, and $\lambda>0$, each $\mu_{2m}^{(\psi)}$ is a genuine probability measure on $\Sigma^{2m}$ satisfying exact two-sided marginalization $\sum_{\sigma_{-m-1},\sigma_m} \mu_{2(m+1)}^{(\psi)}(\sigma_{-m-1},\sigma,\sigma_m) = \mu_{2m}^{(\psi)}(\sigma)$ (since $\sum_{\sigma_m}K(\sigma_{m-1},\sigma_m)\psi(\sigma_m)=\lambda\psi(\sigma_{m-1})$ and symmetrically on the left), hence extending by Kolmogorov's theorem to a stationary Markov measure on $\Sigma^\Z$ with transition kernel $P(i,j)=\frac{K(i,j)\psi(j)}{\lambda\psi(i)}$ and invariant law $\pi(i)=\psi(i)^2/\|\psi\|_2^2$. When $K$ is strictly positive entrywise (or nonnegative and primitive), Perron--Frobenius uniqueness guarantees that this is the unique infinite-volume Gibbs state on $\Sigma^\Z$ for the specification $K$.
 \end{enumerate}
 For $K_{\mathrm{field}}=\bigl(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\bigr)$, $\psi=(2,1)^\top$ is the exact Perron eigenvector with $\lambda_{\mathrm{PF}}=6$ (second eigenvalue $\lambda_2=1$, spectral ratio $r=1/6$), and the Perron null observable $A_\psi(0,0)=1, A_\psi(0,1)=-5, A_\psi(1,\cdot)=0$ satisfies $\Phi_2^{(\psi)}(A_\psi)=0$ and $\Phi_3^{(\psi)}(\iota_{2,3}A_\psi)=0$.
 \end{theorem}
@@ -544,7 +560,7 @@ Finally, we address the two remaining terminology and boundary remarks raised on
 
 \begin{theorem}[$1+1$D $\Z_2$ Plaquette-Strip Axial-Gauge Bijection]
 \label{thm:axial}
-Consider a $1+1$D rectangular ladder of $2m-1$ elementary plaquettes carrying $\Z_2$ link variables $U_e\in\{\pm 1\}$ with fixed open bottom spatial links $U_{\mathrm{bot}}(t)=+1$. Imposing axial gauge $U_{\mathrm{temp}}(t)=+1$ on all temporal links leaves the top spatial links $\sigma_t := U_{\mathrm{top}}(t)\in\{\pm 1\}$ unconstrained; every plaquette product $U_p(t) = U_{\mathrm{top}}(t+1) U_{\mathrm{temp}}(t) U_{\mathrm{bot}}(t) U_{\mathrm{top}}(t)$ reduces identically to $\sigma_t\sigma_{t+1}$, so the Wilson plaquette weight $e^{\beta U_p(t)}$ coincides identically with $K_{e^\beta, e^{-\beta}}^{(2)}(\sigma_t,\sigma_{t+1})$.
+Consider a $1+1$D rectangular ladder of $2m-1$ elementary plaquettes indexed by $t\in\{-m,\dots,m-2\}$, carrying $\Z_2$ link variables $U_e\in\{\pm 1\}$ on its top and bottom horizontal \emph{temporal rails} $U_{\mathrm{top}}(t), U_{\mathrm{bot}}(t)$ (connecting $t$ to $t+1$) and on its vertical \emph{spatial rungs} $U_{\mathrm{rung}}(t)$ (at time slice $t$). Imposing open axial gauge $U_{\mathrm{top}}(t) = U_{\mathrm{bot}}(t) = +1$ on all temporal rails leaves the spatial rung variables $\sigma_t := U_{\mathrm{rung}}(t)\in\{\pm 1\}$ unconstrained; every plaquette product $U_p(t) = U_{\mathrm{top}}(t)\,U_{\mathrm{rung}}(t+1)\,U_{\mathrm{bot}}(t)\,U_{\mathrm{rung}}(t)$ reduces identically to $\sigma_t\sigma_{t+1}$, so the Wilson plaquette weight $e^{\beta U_p(t)}$ coincides identically with $K_{e^\beta, e^{-\beta}}^{(2)}(\sigma_t,\sigma_{t+1})$.
 \end{theorem}
 
 \begin{remark}[Periodic-ring non-factorization contrast]
@@ -561,18 +577,18 @@ independently verified in Suite~6 of \texttt{src/exact\_\allowbreak{}verify.py}.
 
 All formal proofs, exact rational computations, tests, and figure generation scripts are archived in a dedicated, standalone public MIT repository:
 \begin{center}
-  \url{https://github.com/lluiseriksson/gns-reflection-quotient-v2} \quad (release tag \texttt{v1.0.0}).
+  \url{https://github.com/lluiseriksson/gns-reflection-quotient-v2} \quad (release tag \texttt{v1.0.1}).
 \end{center}
 Unlike Version~1—which reported monorepo-wide build counts—every metric below pertains strictly to this standalone repository:
 \begin{itemize}[leftmargin=*,nosep]
   \item \textbf{Lean~4.36.0 zero-Mathlib kernel build:} \texttt{lake build} compiles 3 library targets (\texttt{GNSQuotientCore}, \texttt{GNSQuotientModels}, \texttt{AuditAxioms}) in 10 build jobs with \path{-DwarningAsError=true}, \texttt{0} warnings, \texttt{0} errors, \texttt{0} occurrences of \texttt{sorry}, and \texttt{0} uses of \texttt{native\_\allowbreak{}decide}.
-  \item \textbf{Exhaustive axiom audit:} \texttt{lake env lean} \path{-DwarningAsError=true} \path{lean/AuditAxioms.lean} checks all \textbf{43} headline theorems; 42 depend solely on \texttt{[propext}, \texttt{Classical.choice}, \texttt{Quot.sound]} and 1 (\texttt{axial\_\allowbreak{}gauge\_\allowbreak{}plaquette\_\allowbreak{}eq\_\allowbreak{}spin\_\allowbreak{}bond}) depends solely on \texttt{[propext]}.
+  \item \textbf{Exhaustive axiom audit:} \texttt{lake env lean} \path{-DwarningAsError=true} \path{lean/AuditAxioms.lean} checks all \textbf{44} headline theorems; 42 depend solely on \texttt{[propext}, \texttt{Classical.choice}, \texttt{Quot.sound]} and 2 (\texttt{timeShift\_\allowbreak{}depthEmbed\_\allowbreak{}comm} uses no axioms, and \texttt{axial\_\allowbreak{}gauge\_\allowbreak{}plaquette\_\allowbreak{}eq\_\allowbreak{}spin\_\allowbreak{}bond}) depends solely on \texttt{[propext]}.
   \item \textbf{Zero-float exact Python/SymPy suite:} \texttt{python} \texttt{src/ast\_\allowbreak{}zero\_\allowbreak{}float\_\allowbreak{}audit.py} verifies 0 floating-point or complex literals, imports, or conversions across \texttt{src/} and \texttt{tests/}; \texttt{python} \texttt{src/exact\_\allowbreak{}verify.py} runs all 6 exact rational/symbolic suites and outputs \texttt{data/exact\_\allowbreak{}tables.json}; \texttt{pytest -W error -v} passes \textbf{7/7} tests.
-  \item \textbf{Continuous integration:} GitHub Actions CI (\texttt{.github/workflows/ci.yml}) independently executes the full Lean~4.36.0 build, axiom gate, AST zero-float audit, and \texttt{pytest -W error} suite on both \texttt{main} and tag \texttt{v1.0.0}.
+  \item \textbf{Continuous integration:} GitHub Actions CI (\texttt{.github/workflows/ci.yml}) independently executes the full Lean~4.36.0 build, axiom gate, AST zero-float audit, and \texttt{pytest -W error} suite on both \texttt{main} and tag \texttt{v1.0.1}.
 \end{itemize}
 
 \appendix
-\section{Complete Verbatim 43-Theorem Lean~4.36.0 Inventory}
+\section{Complete Verbatim 44-Theorem Lean~4.36.0 Inventory}
 \label{app:lean}
 
 Table~\ref{tab:lean-inventory} lists every machine-checked theorem audited by \path{lean/AuditAxioms.lean} across \path{lean/GNSQuotientCore.lean} (\texttt{Core}, namespace \path{GNSQuotient.HermitianPSD}) and \path{lean/GNSQuotientModels.lean} (\texttt{Models}, namespace \texttt{GNSQuotient}). Axiom abbreviation \texttt{[p, C, Q]} denotes \texttt{[propext}, \texttt{Classical.choice}, \texttt{Quot.sound]}.
@@ -580,7 +596,7 @@ Table~\ref{tab:lean-inventory} lists every machine-checked theorem audited by \p
 \renewcommand{\arraystretch}{1.12}
 \scriptsize
 \begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{6.5cm} l@{}}
-\caption{Exhaustive inventory of all 43 Lean~4.36.0 theorems audited in \texttt{lean/AuditAxioms.lean}.}\label{tab:lean-inventory}\\
+\caption{Exhaustive inventory of all 44 Lean~4.36.0 theorems audited in \texttt{lean/AuditAxioms.lean}.}\label{tab:lean-inventory}\\
 \toprule
 \# & File & Declaration & Statement summary & Axioms \\
 \midrule
@@ -616,7 +632,7 @@ Table~\ref{tab:lean-inventory} lists every machine-checked theorem audited by \p
 23 & \texttt{Models} & \texttt{phiMap\_\allowbreak{}rightInvUnif} & Universal surjectivity of $\Phi_m$ via explicit boundary-only right inverse $\Phi_m \circ R_m = \mathrm{id}$ & \texttt{[p, C, Q]} \\
 24 & \texttt{Models} & \texttt{condExpProj\_\allowbreak{}idem\_\allowbreak{}and\_\allowbreak{}split} & Idempotency $P_m^2 = P_m$ and canonical splitting $A = P_m A + (A - P_m A)$ with $A-P_m A\in\ker\Phi_m$ & \texttt{[p, C, Q]} \\
 25 & \texttt{Models} & \texttt{phiMap\_\allowbreak{}nullBasisElem} & Two-point cancellation basis elements $N_{c,y} \in \ker \Phi_m$ unconditionally for all $K$ & \texttt{[p, C, Q]} \\
-26 & \texttt{Models} & \texttt{reflPairing\_\allowbreak{}nullBasisElem\_\allowbreak{}all} & Unconditional orthogonality $\langle N_{c,y}, B\rangle_m = 0$ for all $K$ and all $B \in \mathcal{A}_m$ & \texttt{[p, C, Q]} \\
+26 & \texttt{Models} & \texttt{reflPairing\_\allowbreak{}nullBasisElem\_\allowbreak{}all} & Unconditional orthogonality $\langle N_{c,y}, B\rangle_{m,K}^{\mathrm{unnorm}} = 0$ for all $K$ and all $B \in \mathcal{A}_m$ & \texttt{[p, C, Q]} \\
 27 & \texttt{Models} & \texttt{nullBasisElem\_\allowbreak{}ne\_\allowbreak{}zero} & Non-triviality $N_{c,y} \neq 0$ for every $y \neq \mathbf{0}_c$, hence $\ker\Phi_m \neq \{0\}$ for all $q\ge 2, m\ge 2$ & \texttt{[p, C, Q]} \\
 28 & \texttt{Models} & \texttt{ker\_\allowbreak{}phi\_\allowbreak{}basis\_\allowbreak{}expansion} & Constructive spanning: exact expansion of any $A \in \ker\Phi_m$ in the basis $\{N_{c,y}\}$ & \texttt{[p, C, Q]} \\
 29 & \texttt{Models} & \texttt{nullBasis\_\allowbreak{}linear\_\allowbreak{}indep} & Linear independence of $\{N_{c,y} : y \neq \mathbf{0}_c\}$ (cardinality $q^m - q$) & \texttt{[p, C, Q]} \\

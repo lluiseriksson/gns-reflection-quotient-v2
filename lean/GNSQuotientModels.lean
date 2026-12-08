@@ -1096,6 +1096,14 @@ def depthEmbed {q k : Nat} (A : Obs q k) : Obs q (k + 1) :=
 def timeShift {q k : Nat} (A : Obs q k) : Obs q (k + 1) :=
   fun (_, (x₁, y')) => A (x₁, y')
 
+/-- **Theorem 11a (Exact Commutativity of Temporal Shift and Depth Inclusion).**
+    `τ (ι A) = ι (τ A)` definitionally for every `q, k, A`, enabling `τ` to lift
+    unambiguously to an endomorphism of the inductive-limit algebra `A_+ = lim_m A_m`. -/
+theorem timeShift_depthEmbed_comm {q k : Nat} (A : Obs q k) :
+    timeShift (depthEmbed A) = depthEmbed (timeShift A) := by
+  funext ⟨_, ⟨_, _⟩⟩
+  rfl
+
 /-- **Theorem 11 (General Shift-Transfer Intertwining for ANY kernel `K`, ANY `q, m`).**
     `(Φ_{m+1}(τ A))(x₀) = ∑_{x₁} K(x₀, x₁) (Φ_m A)(x₁)`. -/
 theorem phiMap_timeShift {q : Nat} (K : Fin q → Fin q → Rat) (k : Nat)
@@ -1856,10 +1864,10 @@ theorem perron_witness_5_2_2 :
   refine ⟨heig, hphi2, fun c => perron_depthEmbed_preserves_ker fieldK fieldPsi 6 heig 1 fieldPerronWitness hphi2 c⟩
 
 /-- **Theorem 21 (1+1D `Z_2` Plaquette-Strip Axial-Gauge Bijection to the 1D Spin Chain).**
-    With temporal links `u_t = +1` (axial gauge) and fixed bottom spatial links `u_bot = +1`,
-    every plaquette variable `u_top(t) * u_r(t) * u_bot(t) * u_l(t)` reduces identically to
-    the nearest-neighbor spin product `σ(t) * σ(t+1)`, and the Wilson plaquette weight equals
-    the 1D Ising bond weight `pottsK 2 a b`. -/
+    With horizontal temporal rail links `u_top(t) = u_bot(t) = +1` (axial gauge), leaving
+    vertical spatial rungs `σ(t) = u_rung(t) ∈ {±1}` unconstrained, every plaquette product
+    `u_top(t) * u_rung(t+1) * u_bot(t) * u_rung(t)` reduces identically to `σ(t) * σ(t+1)`,
+    and the Wilson plaquette weight equals the 1D Ising bond weight `pottsK 2 a b`. -/
 def z2Spin (i : Fin 2) : Int := if i.val = 0 then 1 else -1
 
 def plaquetteVal (uTop uRight uBot uLeft : Int) : Int := uTop * uRight * uBot * uLeft

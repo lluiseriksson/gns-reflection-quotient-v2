@@ -6,8 +6,8 @@
 - **Build command:** `lake build` (`-DwarningAsError=true`)
 - **Result:** PASS (10 jobs, 0 errors, 0 warnings, 0 `sorry`, 0 `native_decide`)
 - **Axiom audit command:** `lake env lean -DwarningAsError=true lean/AuditAxioms.lean`
-- **Audited theorems:** 43 total (11 in `lean/GNSQuotientCore.lean`, 32 in `lean/GNSQuotientModels.lean`)
-- **Axiom footprint:** strictly within `[propext, Classical.choice, Quot.sound]` (`axial_gauge_plaquette_eq_spin_bond` uses `[propext]` only; all other 42 use `[propext, Classical.choice, Quot.sound]`)
+- **Audited theorems:** 44 total (11 in `lean/GNSQuotientCore.lean`, 33 in `lean/GNSQuotientModels.lean`)
+- **Axiom footprint:** strictly within `[propext, Classical.choice, Quot.sound]` (`axial_gauge_plaquette_eq_spin_bond` uses `[propext]` only; 42 use `[propext, Classical.choice, Quot.sound]`)
 
 ## 2. AST Zero-Float Exact Python/SymPy Verification
 

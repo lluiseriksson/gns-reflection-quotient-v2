@@ -45,6 +45,7 @@ open GNSQuotient.HermitianPSD
 #print axioms nullBasis_linear_indep
 
 -- Module 2: Depth Inclusion, Temporal Shift, Quotient Isometry & Transfer Contraction
+#print axioms timeShift_depthEmbed_comm
 #print axioms phiMap_timeShift
 #print axioms timeShift_preserves_ker_phi
 #print axioms perron_depthEmbed_intertwines
